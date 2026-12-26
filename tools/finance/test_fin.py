@@ -1,5 +1,5 @@
 """Run: python3 tools/finance/test_fin.py"""
-import contextlib, io, re, sys, unittest
+import contextlib, io, re, subprocess, sys, unittest
 from datetime import date
 from pathlib import Path
 
@@ -129,7 +129,77 @@ class Kit(unittest.TestCase):
                 self.assertEqual(z.read("ai-finance-team/business-data/ACTIVE-DATA.txt"), b"sample\n")
 
 
+class Copilot(unittest.TestCase):
+    def setUp(self):
+        if not (ROOT / "tools/finance/build_copilot.py").exists():
+            self.skipTest("this is the kit")
+        import build_copilot, shutil, tempfile, zipfile
+        self.d = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.d)
+        self.names = build_copilot.build(self.d)
+        for z in (self.d / "skills").glob("*.zip"):
+            with zipfile.ZipFile(z) as f:
+                f.extractall(self.d / "x" / z.stem)
+
+    def go(self, *a):
+        r = subprocess.run([sys.executable, self.d / "x/finance-cash-funding/scripts/run.py", *map(str, a)], capture_output=True, text=True, cwd=self.d)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_packs_within_copilot_limits(self):
+        self.assertEqual((len(self.names), len(set(self.names))), (65, 65))
+        packs = list((self.d / "x").iterdir())
+        self.assertEqual(len(packs), 8)
+        self.assertLess(sum(f.is_file() for p in packs for f in p.rglob("*")), 350)
+        self.assertLess(len((self.d / "AGENT-INSTRUCTIONS.txt").read_text()), 8000)
+        text = "".join((p / "SKILL.md").read_text() for p in packs)
+        for bad in ("business-data", "tools/finance", ".claude", "outputs/"):
+            self.assertNotIn(bad, text)
+        used = {c.split()[0] for line in re.findall(r"Commands:.. `(.+)`", text) for c in line.split(" + ")}
+        self.assertLessEqual(used, set(fin.COMMANDS))
+        for word in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", re.search(r"# Playbooks.*?# How", (self.d / "AGENT-INSTRUCTIONS.txt").read_text(), re.S).group(0)):
+            self.assertTrue(word in self.names or (self.d / "x" / f"finance-{word}").exists(), word)
+
+    def test_same_numbers_as_original(self):
+        jobs = " + ".join(fin.COMMANDS).split()
+        code, out = self.go(*jobs)
+        self.assertEqual(code, 0, out[-500:])
+        got = re.split(r"\n## .+\n", out)[1:]
+        for c, g in zip(fin.COMMANDS, got):
+            want = run(c, "--data", "sample")[1].split("\n", 1)[1].replace(".csv", "")
+            self.assertEqual(g.split(), want.split(), c)
+
+    def test_own_workbook(self):
+        from openpyxl import load_workbook
+        code, out = self.go("--workbook", self.d / "finance-workbook-blank.xlsx", "cash")
+        self.assertEqual(code, 1)
+        self.assertIn("cash-position: no rows filled in", out)
+        self.assertNotIn("SAMPLE", out)
+        b, s = load_workbook(self.d / "finance-workbook-blank.xlsx"), load_workbook(self.d / "finance-workbook-SAMPLE.xlsx")
+        for t in ("cash-position", "receivables", "payables", "recurring-cash", "monthly-pnl", "assumptions"):
+            for row in s[t].iter_rows(min_row=3):
+                for c in row:
+                    b[t][c.coordinate].value = c.value
+        b["cash-position"]["C3"].value = 777777
+        b.save(self.d / "mine.xlsx")
+        code, out = self.go("--workbook", self.d / "mine.xlsx", "cash")
+        self.assertEqual(code, 0, out)
+        self.assertIn("777,777", out)
+        self.assertNotIn("SAMPLE", out)
+        code, out = self.go("--workbook", self.d / "mine.xlsx", "stock")
+        self.assertIn("CANNOT CALCULATE: No rows yet in tab stock", out)
+        b["stock"]["A3"].value, b["stock"]["C3"].value = "x", "many"
+        b["cash-position"]["C3"].value = "abc"
+        b.save(self.d / "bad.xlsx")
+        self.assertIn("'abc' is not a plain number", self.go("--workbook", self.d / "bad.xlsx", "cash")[1])
+        self.assertIn("not found", self.go("--workbook", self.d / "none.xlsx", "cash")[1])
+        self.assertIn("unknown command", self.go("nonsense")[1])
+
+
 class Starter(unittest.TestCase):
+    def test_small_decimals_kept(self):
+        import starter
+        self.assertEqual([starter.clean(v, "n") for v in (7.125, 0.2723, "1,250.50", 1200.0)], ["7.125", "0.2723", "1250.5", "1200"])
+
     def test_eight_tabs_run_the_first_agents(self):
         try:
             import openpyxl

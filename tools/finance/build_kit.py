@@ -4,7 +4,7 @@
 Only listed files go in. Nothing is read from business-data/finance/, so real numbers cannot leak:
 blank templates are made from the sample files, and the active data is always 'sample'.
 """
-import csv, io, sys, zipfile
+import csv, io, re, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,7 +35,9 @@ def build(path):
             if f.is_file() and f.suffix in (".md", ".csv"):
                 out[str(f.relative_to(ROOT))] = f.read_bytes()
     for f in sorted((ROOT / "business-data/sample").glob("*.csv")):
-        out[f"business-data/finance/{f.name}"] = template(f.name, list(csv.reader(f.open()))).encode()
+        out[f"business-data/finance/{f.name}"] = template(f.name, list(csv.reader(f.read_text().splitlines()))).encode()
+    guide = out["FINANCE-TEAM.md"].decode()
+    out["FINANCE-TEAM.md"] = re.sub(r"## Use it in Microsoft Copilot\n.*?(?=## )", "", guide, flags=re.S).encode()  # that builder is not in this kit
     out["business-data/company-profile.md"] = PROFILE.encode()
     out["business-data/ACTIVE-DATA.txt"] = b"sample\n"
     out["business-data/processes/INDEX.md"] = b"# Process guides\n"

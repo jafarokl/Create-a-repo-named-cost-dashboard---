@@ -62,7 +62,7 @@ def make(path):
                 c = s.cell(r, i)
                 if name != "assumptions" or i == 2:
                     c.fill = yellow
-                c.number_format = {"d": "yyyy-mm-dd", "n": "#,##0.00", "m": "@"}.get(typ[0], "General")
+                c.number_format = {"d": "yyyy-mm-dd", "n": "#,##0.00##", "m": "@"}.get(typ[0], "General")
         s.row_dimensions[2].height, s.freeze_panes = 48, "A3"
         if name == "assumptions":
             for r, (k, n) in enumerate(KEYS, 3):
@@ -80,7 +80,7 @@ def clean(v, typ):
             x = float(str(v).replace(",", ""))
         except ValueError:
             raise ValueError(f"'{v}' is not a plain number")
-        return f"{x:.2f}".rstrip("0").rstrip(".")
+        return f"{x:.6f}".rstrip("0").rstrip(".")
     if typ[0] in "dm":
         if isinstance(v, (datetime, date)):
             return v.strftime("%Y-%m-%d" if typ[0] == "d" else "%Y-%m")

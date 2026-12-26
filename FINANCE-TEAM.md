@@ -43,6 +43,9 @@ The older CFO systems (`/monthly-money-brief`, `/cash-forecast`, `/deal-check`) 
 - `/finance-team show me every process and control gap` uses `process-controls.csv`: 27 steps across 9 processes. The template in `business-data/finance/` lists the steps already. Only fill in owner and status (working, partial, not tested, failing or missing).
 - UAE rules are in [uae-rules.md](.claude/skills/finance-team/uae-rules.md), with sources and the date they were checked.
 
+## Use it in Microsoft Copilot
+Run `python3 tools/finance/build_copilot.py <folder>` to make the Copilot kit: 8 skill packs, agent instructions, workbooks and a guide. Steps are in `COPILOT-GUIDE.md` inside that folder.
+
 ## How the numbers are made
 Agents do not work out figures in their heads. They use one calculator, `tools/finance/fin.py` (`list` shows its commands), which has tests in `tools/finance/test_fin.py`.
 
