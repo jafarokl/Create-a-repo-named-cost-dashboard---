@@ -14,11 +14,14 @@ from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[2]
 KEYS = [("currency", "Needed now. For example USD, AED or INR"), ("tax_rate_pct", "Needed now. Profit tax rate, for example 9 for 9%"),
+        ("tax_free_profit", "Yearly profit taxed at 0%. UAE corporate tax: 375000"),
         ("min_cash", "Needed now. Lowest bank balance you are comfortable with"), ("revenue_growth_pct", "Needed now. Expected sales growth, next 12 months"),
         ("cost_inflation_pct", "Needed now. Expected rise in overheads"), ("approval_limit", "Later. Payments above this need a second approval"),
         ("discount_rate_pct", "Later. Return you want from investments"), ("capital_budget", "Later. Most you would invest next year"),
         ("hourly_cost", "Later. Cost of one staff hour"), ("cost_per_order", "Later"), ("cost_per_delivery", "Later"),
-        ("cost_per_support_hour", "Later"), ("exit_multiple", "Later. Company value as a multiple of EBITDA")]
+        ("cost_per_support_hour", "Later"), ("exit_multiple", "Later. Company value as a multiple of EBITDA"),
+        ("currency_shock_pct", "Later. Currency move to test, for example 10"), ("rate_shock_pct", "Later. Interest rate rise to test, for example 2"), ("slow_stock_days", "Later. Stock older than this is slow, for example 180")]
+UAE = {"currency": "AED", "tax_rate_pct": 9, "tax_free_profit": 375000}
 # column: (hint, type) type: t text, n number, d date, m month, ? = may be blank
 TABS = {
     "cash-position": ("Every bank account, same day", [("date", "Balance date", "d"), ("account", "Bank account name (no account numbers)", "t"), ("balance", "Balance", "n")]),
@@ -55,7 +58,7 @@ def make(path):
             s.cell(1, i).font, s.cell(1, i).fill = Font(bold=True, color="FFFFFF"), blue
             s.cell(2, i).font, s.cell(2, i).alignment = Font(italic=True, color="555555"), Alignment(wrap_text=True, vertical="top")
             s.column_dimensions[get_column_letter(i)].width = 58 if name == "assumptions" and i == 3 else 22
-            for r in range(3, 16 if name == "assumptions" else 15 if name == "monthly-pnl" else 63):
+            for r in range(3, 3 + len(KEYS) if name == "assumptions" else 15 if name == "monthly-pnl" else 63):
                 c = s.cell(r, i)
                 if name != "assumptions" or i == 2:
                     c.fill = yellow
@@ -63,7 +66,7 @@ def make(path):
         s.row_dimensions[2].height, s.freeze_panes = 48, "A3"
         if name == "assumptions":
             for r, (k, n) in enumerate(KEYS, 3):
-                s.cell(r, 1).value, s.cell(r, 3).value = k, n
+                s.cell(r, 1).value, s.cell(r, 2).value, s.cell(r, 3).value = k, UAE.get(k), n
     wb.save(path)
 
 

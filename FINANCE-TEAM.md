@@ -1,6 +1,6 @@
-# Your finance team: 10 departments, 50 agents
+# Your finance team: 13 departments, 65 agents
 
-The CFO agent leads 50 finance specialists. They work on a sample company now, and on your own numbers when you are ready.
+The CFO agent leads 65 finance specialists. They work on a sample company now, and on your own numbers when you are ready.
 
 ## Use it
 Open this repository in Claude Code and type a question:
@@ -25,6 +25,9 @@ The CFO picks one to six specialists, checks their work and gives you one answer
 | 8 | Investment & Capital | Investment cases, capital allocation, ROI/IRR, portfolio, business case |
 | 9 | Funding & Exit | Funding strategy, debt, refinancing, exit readiness, investor materials |
 | 10 | Finance Operations | Process design, shared services, automation, data and systems, playbooks |
+| 11 | Operating Finance | Credit and collections, purchasing, people cost, stock, accounting quality |
+| 12 | Risk & Resilience | Currency and interest, continuity/cyber/insurance, financial crime, VAT and e-invoicing, sustainability |
+| 13 | Assurance & Deals | External audit, internal audit, process and control map, independent checker, deals and valuation |
 
 ## Switch to your own numbers
 1. **Make this repository private first.** On GitHub: Settings, General, Danger Zone, Change visibility.
@@ -34,6 +37,11 @@ The CFO picks one to six specialists, checks their work and gives you one answer
 4. Run `python3 tools/finance/fin.py check`. It needs the balance sheet, debt and sales files too. An agent whose file is empty tells you what is missing.
 
 The older CFO systems (`/monthly-money-brief`, `/cash-forecast`, `/deal-check`) always read `business-data/finance/`, not the sample.
+
+## External audit and controls
+- `/finance-team are we ready for the external auditor?` uses `audit-requests.csv`: 15 standard document requests with owner, date and status.
+- `/finance-team show me every process and control gap` uses `process-controls.csv`: 27 steps across 9 processes. The template in `business-data/finance/` lists the steps already. Only fill in owner and status (working, partial, not tested, failing or missing).
+- UAE rules are in [uae-rules.md](.claude/skills/finance-team/uae-rules.md), with sources and the date they were checked.
 
 ## How the numbers are made
 Agents do not work out figures in their heads. They use one calculator, `tools/finance/fin.py` (`list` shows its commands), which has tests in `tools/finance/test_fin.py`.

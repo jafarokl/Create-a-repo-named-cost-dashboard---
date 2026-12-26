@@ -62,9 +62,9 @@ class Commands(unittest.TestCase):
 
 
 class Team(unittest.TestCase):
-    def test_fifty_valid_agents(self):
+    def test_all_agents_valid(self):
         files = sorted((ROOT / ".claude/agents/finance").glob("*/fin-*.md"))
-        self.assertEqual(len(files), 50)
+        self.assertEqual(len(files), 65)
         skill = (ROOT / ".claude/skills/finance-team/SKILL.md").read_text()
         names = set()
         for f in files:
@@ -81,6 +81,29 @@ class Team(unittest.TestCase):
         for s in (ROOT / "business-data/sample").glob("*.csv"):
             r = ROOT / "business-data/finance" / s.name
             self.assertEqual(r.read_text().split("\n")[0], s.read_text().split("\n")[0], s.name)
+
+
+class Operations(unittest.TestCase):
+    def test_uae_tax_band(self):
+        fin.MODE, keep = "sample", fin.assume
+        fin.assume = lambda k, d=None: {"tax_free_profit": 100000, "tax_rate_pct": 9}.get(k) if k in ("tax_free_profit", "tax_rate_pct") else keep(k, d)
+        try:
+            out = run("tax", "--data", "sample")[1]
+        finally:
+            fin.assume = keep
+        self.assertIn(f"| Tax at 9.0% on the rest | {round((158271 - 100000) * .09):,} |", out)
+
+    def test_ties_between_files(self):
+        self.assertIn("difference 0.", run("stock", "--data", "sample")[1])
+        self.assertIn("| Difference | 0 |", run("people", "--data", "sample")[1])
+        self.assertIn("disagree on: none", run("processes", "--data", "sample")[1])
+
+    def test_ownership_adds_to_whole(self):
+        out = run("ownership", "--data", "sample", "--raise", "100", "--value", "300")[1]
+        self.assertIn("| New investor | 333 | - | 25.0% |", out)
+
+    def test_debt_looks_forward(self):
+        self.assertIn("BREACH EXPECTED", run("debt", "--data", "sample")[1])
 
 
 class Starter(unittest.TestCase):

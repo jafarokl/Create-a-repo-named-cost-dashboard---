@@ -1,7 +1,7 @@
-id,risk,likelihood_1_5,impact_1_5,owner,mitigation
-R1,Delta Wholesale pays late or defaults,4,4,Credit control,Credit limit not set
-R2,Input costs rise again,4,3,Purchasing,Second supplier being quoted
-R3,Overdraft not renewed in March 2027,2,5,CFO,No talks started
-R4,Payment fraud through changed bank details,3,4,Finance manager,Call-back rule not tested
-R5,Key accountant leaves during close,2,3,Finance manager,No written close guide
-R6,Gulf Hotels keeps shrinking,4,2,Sales head,Account review planned
+id,risk,likelihood_1_5,impact_1_5,owner,mitigation,loss_if_happens,accepted_limit
+R1,Delta Wholesale pays late or defaults,4,4,Credit control,Credit limit not set,293959,100000
+R2,Input costs rise again,4,3,Purchasing,Second supplier being quoted,147000,75000
+R3,Overdraft not renewed in March 2027,2,5,CFO,No talks started,120000,50000
+R4,Payment fraud through changed bank details,3,4,Finance manager,Call-back rule not tested,60000,20000
+R5,Key accountant leaves during close,2,3,Finance manager,No written close guide,25000,25000
+R6,Gulf Hotels keeps shrinking,4,2,Sales head,Account review planned,228000,100000

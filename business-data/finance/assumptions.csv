@@ -12,3 +12,7 @@ cost_per_order,,order handling
 cost_per_delivery,,delivery
 cost_per_support_hour,,customer support
 exit_multiple,,illustrative EV/EBITDA multiple
+tax_free_profit,,yearly profit taxed at 0% (UAE: 375000)
+currency_shock_pct,,currency move to test
+rate_shock_pct,,interest rate rise to test
+slow_stock_days,,stock older than this is slow

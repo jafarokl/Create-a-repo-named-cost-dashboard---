@@ -1,0 +1,6 @@
+item,unit_cost,units,monthly_units_sold,lead_time_days,last_sale_date,count_difference_units
+Starter Kit,66.88,2150,2310,28,2026-11-28,-12
+Pro Kit,163.02,1010,690,35,2026-11-28,-9
+Refill Pack,27.69,5600,5890,21,2026-11-28,-85
+Old Starter Kit v1,58,780,14,0,2026-06-20,0
+Packaging and parts,1,80881,42000,14,2026-11-29,0

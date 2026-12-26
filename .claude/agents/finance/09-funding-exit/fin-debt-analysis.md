@@ -20,7 +20,7 @@ python3 tools/finance/fin.py plan
 ## Method
 1. List each facility with rate, payment and end date.
 2. Show debt service cover against the covenant and how far profit can fall before a breach.
-3. Test the covenant on the 12-month plan, not only on the past. Show the working.
+3. Report the covenant for the past 12 months and for the next 12 on the current plan. If a breach is expected, name the EBITDA needed and the date to call the bank.
 
 ## Deliver
 A debt table, covenant headroom today and next year.

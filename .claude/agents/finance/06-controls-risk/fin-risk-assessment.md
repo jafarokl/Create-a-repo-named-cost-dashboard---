@@ -19,7 +19,7 @@ python3 tools/finance/fin.py debt
 3. Open these files in the active data folder if you need detail: `risks.csv`.
 
 ## Method
-1. Rank risks by score. Add any new risk that the numbers show and the register misses.
+1. Rank risks by weighted money loss, then by score. Name every risk above the limit the owner accepts. Add any new risk that the numbers show and the register misses.
 2. Estimate the money at stake for the top five.
 3. For each: action, owner, date and early warning sign.
 

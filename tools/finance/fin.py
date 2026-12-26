@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finance calculator for the 50-agent finance team. Standard library only.
+"""Finance calculator for the finance team. Standard library only.
 
   python3 tools/finance/fin.py <command> [options]
   python3 tools/finance/fin.py list            all commands
@@ -43,13 +43,17 @@ def load(name):
     return rows
 
 
-def assume(key):
+def assume(key, default=None):
     for r in load("assumptions"):
         if r["key"] == key:
+            if default is not None and not (r["value"] or "").strip():
+                return default
             try:
                 return float(r["value"])
             except ValueError:
                 raise DataError(f"'{key}' in assumptions.csv must be a number, found '{r['value']}'")
+    if default is not None:
+        return default
     raise DataError(f"Add a row '{key}' to {FOLDERS[MODE].relative_to(ROOT)}/assumptions.csv")
 
 
@@ -341,7 +345,7 @@ def project(rev, gm, over):
         for k in OPEX:
             x[k] = last[k] * (1 + over)
         x = pl({k: str(v) for k, v in x.items()})
-        x["tax"] = max(0, x["profit_before_tax"]) * assume("tax_rate_pct") / 100
+        x["tax"] = max(0, x["profit_before_tax"] - assume("tax_free_profit", 0) / 12) * assume("tax_rate_pct") / 100
         x["net_profit"] = x["profit_before_tax"] - x["tax"]
         out.append((f"{d.year}-{d.month:02d}", x))
     return out
@@ -553,6 +557,11 @@ def c_ctl(a):
     table(["ID", "Area", "Control", "Key", "Last tested", "Result"], [(r["id"], r["area"], r["control"], r["key"], r["last_tested"] or "never", r["result"]) for r in sorted(load("controls"), key=lambda r: order.get(r["result"], 1))])
     h("Risks, by likelihood x impact")
     table(["ID", "Risk", "Score", "Owner", "Mitigation"], [(r["id"], r["risk"], m(num(r["likelihood_1_5"]) * num(r["impact_1_5"])), r["owner"], r["mitigation"]) for r in sorted(load("risks"), key=lambda r: -num(r["likelihood_1_5"]) * num(r["impact_1_5"]))])
+    money = [(x, num(x["loss_if_happens"]) * num(x["likelihood_1_5"]) / 5, num(x["accepted_limit"])) for x in load("risks") if num(x.get("loss_if_happens"))]
+    if money:
+        h("Risks in money")
+        table(["ID", "Loss if it happens", "Weighted loss", "Limit you accept", "Result"], [(x["id"], m(num(x["loss_if_happens"])), m(v), m(l), "ABOVE LIMIT" if v > l else "within limit") for x, v, l in sorted(money, key=lambda t: -t[1])])
+        note("weighted loss = loss x likelihood score / 5. This is a rough ranking tool, not a statistical estimate.")
     d = asof()
     h(f"Issues at {d}")
     table(["ID", "Issue", "Severity", "Owner", "Due", "Status", "Days overdue"], [(r["id"], r["issue"], r["severity"], r["owner"], r["due_date"], r["status"], max(0, (d - day(r["due_date"])).days) if r["status"] != "closed" else "") for r in load("issues")])
@@ -596,9 +605,10 @@ def c_tax(a):
     p = pnl_rows()
     yr, rate = p[-1][0][:4], assume("tax_rate_pct") / 100
     t = add([x for k, x in p if k[:4] == yr])
-    est = max(0, t["profit_before_tax"]) * rate
+    free = assume("tax_free_profit", 0)
+    est = max(0, t["profit_before_tax"] - free) * rate
     h(f"Tax estimate, {yr} to date")
-    table(["Measure", "Value"], [("Profit before tax", m(t["profit_before_tax"])), (f"Tax at {pc(rate)}", m(est)), ("Tax booked in the P&L", m(t["tax"])), ("Booked above / below estimate", m(t["tax"] - est)),
+    table(["Measure", "Value"], [("Profit before tax", m(t["profit_before_tax"])), ("Profit taxed at 0%", m(free)), (f"Tax at {pc(rate)} on the rest", m(est)), ("Tax booked in the P&L", m(t["tax"])), ("Booked above / below estimate", m(t["tax"] - est)),
           ("Effective rate booked", pc(div(t["tax"], t["profit_before_tax"])))])
     note("accounting profit is used as taxable profit; no adjustments or allowances are included.")
     d = asof()
@@ -657,6 +667,10 @@ def c_debt(a):
     cov = max((num(r["min_dscr"]) for r in ds), default=0)
     table(["Measure", "Value"], [("Total debt", m(bal)), ("Net debt", m(bal - cash_now())), ("EBITDA, last 12 months", m(t["ebitda"])), ("Net debt / EBITDA", f"{div(bal - cash_now(), t['ebitda']):.1f}x"),
           ("Debt payments a year", m(svc + od)), ("Debt service cover", f"{dscr:.2f}x"), ("Covenant minimum", f"{cov:.2f}x" if cov else "none"), ("EBITDA can fall by, before a breach", m(t["ebitda"] - t["tax"] - cov * (svc + od)) if cov else "-"), ("Covenant", "-" if not cov else "OK" if dscr >= cov else "BREACH")])
+    f = add([x for _, x in project(assume("revenue_growth_pct") / 100, last_gm(), assume("cost_inflation_pct") / 100)])
+    fwd = div(f["ebitda"] - f["tax"], svc + od)
+    table(["Next 12 months on the current plan", "Value"], [("Planned EBITDA", m(f["ebitda"])), ("Debt service cover", f"{fwd:.2f}x"), ("Covenant", "-" if not cov else "OK" if fwd >= cov else "BREACH EXPECTED"),
+          ("EBITDA needed to stay above the minimum", m(cov * (svc + od) + f["tax"]) if cov else "-")])
     r, n = a.rate / 1200, a.months
     pay = bal * r / (1 - (1 + r) ** -n) if r else bal / n
     h(f"Refinance everything at {a.rate}% over {n} months")
@@ -712,6 +726,268 @@ def c_check(a):
     return 0 if all(r[3] == "OK" for r in res) else 2
 
 
+# ---------- 11 operating finance ----------
+@cmd("credit", "Credit limits, overdue invoices, insurance and chase order")
+def c_credit(a):
+    d, lim, g = asof(), {r["customer"]: r for r in load("customer-credit")}, defaultdict(lambda: [0.0, 0.0, 0])
+    for r in load("receivables"):
+        v, late, x = num(r["amount"]), (d - day(r["due_date"])).days, g[r["customer"]]
+        x[0] += v
+        if late > 0:
+            x[1] += v
+            x[2] = max(x[2], late)
+    out = []
+    for k, (owed, over, late) in g.items():
+        r = lim.get(k, {})
+        L = num(r.get("credit_limit"))
+        rev = r.get("last_reviewed") or ""
+        fl = ["no limit"] if not L else ["over limit"] if owed > L else []
+        fl += ["review out of date"] if not rev or (d - day(rev)).days > 365 else []
+        fl += ["overdue 60+"] if late > 60 else []
+        out.append((k, owed, L, max(0, owed - L) if L else owed, over, late, max(0, owed - num(r.get("insured_limit"))), ", ".join(fl)))
+    h(f"Customer credit at {d}")
+    table(["Customer", "Owed", "Limit", "Above limit", "Overdue", "Days late", "Not insured", "Flags"], [(r[0], m(r[1]), m(r[2]) if r[2] else "none", m(r[3]), m(r[4]), r[5], m(r[6]), r[7]) for r in sorted(out, key=lambda r: (-r[4], -r[3]))])
+    T = sum(r[1] for r in out)
+    print(f"Overdue {m(sum(r[4] for r in out))} ({pc(div(sum(r[4] for r in out), T))}). Without credit insurance {m(sum(r[6] for r in out))}.\n")
+
+
+@cmd("suppliers", "Supplier spend, price rises, dependence and contracts")
+def c_supp(a):
+    rs, d = load("suppliers"), asof()
+    T = sum(num(r["annual_spend"]) for r in rs)
+    h("Suppliers")
+    out = []
+    for r in sorted(rs, key=lambda r: -num(r["annual_spend"])):
+        s, p, fl = num(r["annual_spend"]), num(r["price_change_pct"]) / 100, []
+        left = (day(r["contract_end"]) - d).days if r["contract_end"] else None
+        fl += ["only source"] if r["second_source"] != "y" else []
+        fl += ["no contract"] if left is None else ["contract ended"] if left < 0 else [f"contract ends in {left} days"] if left <= 90 else []
+        fl += ["never reviewed"] if not r["last_reviewed"] else ["review out of date"] if (d - day(r["last_reviewed"])).days > 365 else []
+        out.append((r["supplier"], r["category"], m(s), pc(s / T), pc(p), m(s - s / (1 + p)), r["currency"], ", ".join(fl)))
+    table(["Supplier", "Buys", "Spend a year", "Share", "Price rise", "Up to, a year", "Currency", "Flags"], out)
+    print(f"Total spend {m(T)}. Each 1% saved is worth {m(T / 100)} a year.\n")
+    note("'Up to, a year' is the most the price rise can cost, if it applied to the whole year's spend.")
+
+
+@cmd("people", "Payroll, planned hires and end-of-service estimate")
+def c_people(a):
+    rs, x = load("positions"), pnl_rows()
+    now = [r for r in rs if r["status"] == "filled"]
+    plan = [r for r in rs if r["status"] == "planned"]
+    g = defaultdict(lambda: [0, 0.0])
+    for r in now:
+        g[r["department"]][0] += num(r["headcount"])
+        g[r["department"]][1] += num(r["headcount"]) * num(r["monthly_cost_each"])
+    T, H = sum(v[1] for v in g.values()), sum(v[0] for v in g.values())
+    h("People cost")
+    table(["Department", "People", "Cost a month", "Share"], [(k, m(v[0]), m(v[1]), pc(v[1] / T)) for k, v in sorted(g.items(), key=lambda t: -t[1][1])])
+    l12 = add([v for _, v in x[-12:]])
+    table(["Measure", "Value"], [("People", m(H)), ("Cost a month from the staff list", m(T)), ("Payroll in the latest P&L", m(x[-1][1]["payroll"])), ("Difference", m(T - x[-1][1]["payroll"])),
+          ("Sales per person, 12 months", m(l12["revenue"] / H)), ("Payroll as % of sales", pc(l12["payroll"] / l12["revenue"]))])
+    if plan:
+        h("Planned hires")
+        table(["Role", "People", "Start", "Cost a year", "Extra sales needed to pay for it"], [(r["role"], r["headcount"], r["start_month"], m(num(r["headcount"]) * num(r["monthly_cost_each"]) * 12), m(num(r["headcount"]) * num(r["monthly_cost_each"]) * 12 / last_gm())) for r in plan])
+    e = 0
+    for r in now:
+        y, b = num(r["avg_years_service"]), num(r["avg_basic_salary"])
+        if y >= 1:
+            e += num(r["headcount"]) * min(b / 30 * (21 * min(y, 5) + 30 * max(0, y - 5)), b * 24)
+    print(f"End-of-service estimate: {m(e)}.\n")
+    note("UAE private-sector formula: 21 days of basic pay a year for 5 years, then 30 days, capped at 2 years' pay, using group averages. It excludes savings-scheme members and pensioned UAE and GCC nationals only if you leave them out of positions.csv.")
+
+
+@cmd("stock", "Stock days, slow stock, reorder risk and count differences")
+def c_stock(a):
+    d, slow, out, prov = asof(), assume("slow_stock_days", 180), [], 0
+    for r in load("stock"):
+        u, c, s = num(r["units"]), num(r["unit_cost"]), num(r["monthly_units_sold"])
+        cover = u / s * 30 if s else None
+        fl = []
+        if cover is None or cover > slow:
+            keep = s / 30 * slow
+            prov += (u - keep) * c
+            fl.append(f"slow: {m((u - keep) * c)} above {slow:.0f} days")
+        elif cover < num(r["lead_time_days"]):
+            fl.append("may run out before new stock arrives")
+        out.append((r["item"], m(u), m(u * c), f"{cover:.0f}" if cover is not None else "no sales", r["lead_time_days"], r["last_sale_date"], m(num(r["count_difference_units"]) * c), ", ".join(fl), u * c))
+    h(f"Stock at {d}")
+    table(["Item", "Units", "Value", "Days of stock", "Days to restock", "Last sale", "Count difference", "Flags"], [r[:8] for r in sorted(out, key=lambda r: -r[8])])
+    T, B = sum(r[8] for r in out), num(load("balance-sheet")[-1]["inventory"])
+    print(f"Stock list {m(T)}, balance sheet {m(B)}, difference {m(T - B)}. Slow stock to review for a write-down: {m(prov)}.\n")
+
+
+@cmd("reconcile", "Balance sheet reconciliations: differences, gaps and reviews")
+def c_rec(a):
+    b = load("balance-sheet")[-1]
+    y, mo = map(int, b["month"].split("-"))
+    end = add_months(date(y, mo, 1), 1) - timedelta(1)
+    keys, out, done = {k.replace("_", " "): num(v) for k, v in b.items() if k not in ("month", "equity")}, [], set()
+    for r in load("reconciliations"):
+        k = r["account"].lower()
+        done.add(k)
+        L, sup = num(r["ledger_balance"]), (r["support_balance"] or "").strip()
+        fl = ["no support"] if not sup else []
+        fl += ["does not tie"] if sup and abs(L - num(sup)) > 1 else []
+        fl += ["ledger differs from balance sheet"] if k in keys and abs(keys[k] - L) > 1 else []
+        fl += ["out of date"] if r["prepared_on"] and day(r["prepared_on"]) < end else []
+        fl += ["not reviewed"] if not r["reviewed_by"] else []
+        out.append((r["account"], m(L), m(num(sup)) if sup else "-", m(L - num(sup)) if sup else "-", r["support_source"], ", ".join(fl) or "OK"))
+    out += [(k, m(v), "-", "-", "", "missing") for k, v in keys.items() if k not in done and v]
+    h(f"Reconciliations for {b['month']}")
+    table(["Account", "Ledger", "Support", "Difference", "Source", "Result"], out)
+    print(f"{sum(r[5] == 'OK' for r in out)} of {len(out)} accounts are clean.\n")
+
+
+# ---------- 12 risk & resilience ----------
+@cmd("currency", "Currency and interest-rate exposure and shock test")
+def c_fx(a):
+    k, out, tot = assume("currency_shock_pct", 10) / 100, [], 0
+    for r in load("currency-exposure"):
+        x, peg = num(r["rate_to_base"]), r["pegged_to_base"] == "y"
+        flow, bal = num(r["net_12m_flow"]) * x, (num(r["receivable"]) - num(r["payable"])) * x
+        hit = 0 if peg else -abs((num(r["net_12m_flow"]) + (num(r["hedged_amount"]) if num(r["net_12m_flow"]) < 0 else -num(r["hedged_amount"]))) * x * k)
+        tot += hit
+        out.append((r["currency"], m(bal), m(flow), m(num(r["hedged_amount"]) * x), "pegged" if peg else m(hit)))
+    h("Currency exposure, in your reporting currency")
+    table(["Currency", "Owed to us less owed by us", "Net flow, 12 months", "Protected", f"Bad move of {k * 100:.0f}%"], out)
+    e = add([v for _, v in pnl_rows()[-12:]])["ebitda"]
+    print(f"If every unpegged currency moves the wrong way together: {m(tot)}, or {pc(div(-tot, e))} of last year's EBITDA.\n")
+    s = assume("rate_shock_pct", 2)
+    bal = sum(num(r["balance"]) for r in load("debt"))
+    print(f"If interest rates rise {s:.0f} points on all {m(bal)} of debt: {m(-bal * s / 100)} a year.\n")
+    note("net 12-month flow already includes today's balances. A peg can change; it is treated as fixed here. All debt is treated as floating rate: check the loan papers.")
+
+
+@cmd("resilience", "Insurance gaps, backups and recovery plans")
+def c_res(a):
+    d = asof()
+    h("Insurance")
+    table(["Policy", "Insured", "Estimated need", "Gap", "Renewal", "Days left"], [(r["policy"], m(num(r["insured_amount"])), m(num(r["estimated_need"])), m(max(0, num(r["estimated_need"]) - num(r["insured_amount"]))), r["renewal_date"] or "none", (day(r["renewal_date"]) - d).days if r["renewal_date"] else "") for r in sorted(load("insurance"), key=lambda r: num(r["insured_amount"]) - num(r["estimated_need"]))])
+    h("Continuity")
+    table(["System or process", "Owner", "Longest stop allowed (days)", "Backup", "Restore tested", "Written plan", "Gaps"], [(r["system_or_process"], r["owner"], r["max_days_down"], r["backup"], r["last_restore_test"] or "never", r["plan_written"], sum([r["backup"] != "y", not r["last_restore_test"], r["plan_written"] != "y"])) for r in load("continuity")])
+
+
+@cmd("screening", "Customer and supplier checks: sanctions, ownership, dates")
+def c_screen(a):
+    d, out = asof(), []
+    for r in load("screening"):
+        fl = [r["result"]] if r["result"] != "clear" else []
+        fl += ["owner not known"] if r["owner_known"] != "y" else []
+        fl += ["check out of date"] if r["last_screened"] and (d - day(r["last_screened"])).days > 365 else []
+        fl += [f"{r['country_risk']} country risk"] if r["country_risk"] in ("high", "unknown") else []
+        out.append((r["party"], r["type"], r["last_screened"] or "never", ", ".join(fl) or "OK", len(fl)))
+    h("Party screening")
+    table(["Party", "Type", "Last checked", "Result"], [r[:4] for r in sorted(out, key=lambda r: -r[4])])
+    known = {r["party"] for r in load("screening")}
+    miss = sorted(({r["customer"] for r in load("receivables")} | {r["supplier"] for r in load("payables")}) - known)
+    print("On your ledgers but not in the screening list: " + (", ".join(miss) or "none") + ".\n")
+
+
+@cmd("vat", "VAT return estimate, checks and deadline")
+def c_vat(a):
+    rows = load("vat")
+    per = max(r["period_end"] for r in rows)
+    rows = [r for r in rows if r["period_end"] == per]
+    o, i = (sum(num(r["vat_amount"]) for r in rows if r["direction"] == x) for x in ("out", "in"))
+    h(f"VAT for the period ending {per}")
+    table(["Box", "Line", "Net", "VAT", "Checks"], [(r["box"], f"{r['description']} ({r['direction']})", m(num(r["net_amount"])), m(num(r["vat_amount"])), ", ".join((["VAT does not match the rate"] if abs(num(r["net_amount"]) * num(r["rate_pct"]) / 100 - num(r["vat_amount"])) > 1 else []) + (["no evidence on file"] if r["evidence"] != "y" else []))) for r in rows])
+    table(["Measure", "Value"], [("VAT on sales", m(o)), ("VAT on purchases", m(i)), ("To pay" if o >= i else "To reclaim", m(abs(o - i))), ("Due, 28 days after the period", day(per) + timedelta(28))])
+    s = sum(num(r["net_amount"]) for r in rows if r["direction"] == "out" and "reverse" not in r["description"].lower())
+    y, mo = map(int, per[:7].split("-"))
+    ms = [f"{k.year}-{k.month:02d}" for k in (add_months(date(y, mo, 1), -z) for z in range(3))]
+    p = dict(pnl_rows())
+    if all(k in p for k in ms):
+        rv = sum(p[k]["revenue"] for k in ms)
+        print(f"Sales in the return {m(s)}, sales in the P&L for the same 3 months {m(rv)}, to explain {m(rv - s)}.\n")
+    note("a 3-month VAT period. Some purchase VAT, such as entertainment, may not be recoverable. Your tax agent decides.")
+
+
+@cmd("emissions", "Greenhouse-gas estimate by source")
+def c_em(a):
+    rows = [(r, num(r["annual_quantity"]) * num(r["kg_co2e_per_unit"]) / 1000) for r in load("emissions")]
+    T = sum(v for _, v in rows)
+    h("Emissions, last 12 months")
+    table(["Source", "Scope", "Quantity", "Tonnes CO2e", "Share", "Factor from"], [(r["source"], r["scope"], f"{m(num(r['annual_quantity']))} {r['unit']}", f"{v:,.1f}", pc(div(v, T)), r["factor_source"]) for r, v in sorted(rows, key=lambda x: -x[1])])
+    print(f"Total {T:,.1f} tonnes, of which scope 1 and 2: {sum(v for r, v in rows if r['scope'] in '12'):,.1f}.\n")
+
+
+# ---------- 13 assurance & deals ----------
+@cmd("audit-ready", "External audit readiness: requests, owners, gaps and score")
+def c_audit(a):
+    d, g, pts = asof(), defaultdict(lambda: [0, 0.0]), {"ready": 1, "in progress": .5, "not started": 0}
+    rows = load("audit-requests")
+    for r in rows:
+        if r["status"] not in pts:
+            raise DataError(f"audit-requests.csv: status '{r['status']}' should be ready, in progress or not started")
+        g[r["area"]][0] += 1
+        g[r["area"]][1] += pts[r["status"]]
+    h("External audit readiness")
+    print(f"Document readiness: {pc(sum(v[1] for v in g.values()) / len(rows))} ({sum(r['status'] == 'ready' for r in rows)} of {len(rows)} ready).\n")
+    table(["Area", "Documents", "Ready"], [(k, v[0], pc(v[1] / v[0])) for k, v in sorted(g.items(), key=lambda t: t[1][1] / t[1][0])])
+    h("Still open, by date")
+    table(["ID", "Document", "Owner", "Due", "Days left", "Status"], [(r["id"], r["document"], r["owner"], r["due_date"] or "no date", (day(r["due_date"]) - d).days if r["due_date"] else "", r["status"]) for r in sorted(rows, key=lambda r: r["due_date"]) if r["status"] != "ready"])
+    t = add([x for _, x in pnl_rows()[-12:]])
+    print(f"Planning materiality guide: 1% of sales is {m(t['revenue'] / 100)}, 5% of profit before tax is {m(max(0, t['profit_before_tax']) * .05)}. The auditor sets the real figure.\n")
+
+
+@cmd("processes", "End-to-end process and control map with coverage")
+def c_proc(a):
+    rows, g = load("process-controls"), defaultdict(list)
+    tests = {r["id"]: r["result"] for r in load("controls")} if any(r["control_id"] for r in rows) else {}
+    ok = ("working", "partial", "not tested", "failing", "missing")
+    for r in rows:
+        if r["status"] not in ok:
+            raise DataError(f"process-controls.csv: status '{r['status']}' should be one of {', '.join(ok)}")
+        g[r["process"]].append(r["status"])
+    h("Control coverage by process")
+    table(["Process", "Steps", "Working", "Partial", "Not tested", "Failing", "Missing"], [(k, len(v), *(v.count(s) for s in ok)) for k, v in sorted(g.items(), key=lambda t: t[1].count("working") / len(t[1]))])
+    al = [r["status"] for r in rows]
+    print(f"{al.count('working')} of {len(al)} steps have a working control ({pc(al.count('working') / len(al))}).\n")
+    h("Steps to fix")
+    table(["ID", "Process", "Step", "Risk", "Control needed", "Owner", "Evidence", "Status"], [(r["id"], r["process"], r["step"], r["risk"], r["control"], r["owner"], r["evidence"], r["status"]) for s in ("failing", "missing", "not tested", "partial") for r in rows if r["status"] == s])
+    want = {"pass": "working", "fail": "failing", "not tested": "not tested"}
+    bad = [r["id"] for r in rows if r["control_id"] and want.get(tests.get(r["control_id"])) != r["status"]]
+    print("Map and control tests disagree on: " + (", ".join(bad) or "none") + ".\n")
+
+
+@cmd("audit-plan", "Internal audit plan ranked by control gaps")
+def c_plan2(a):
+    w, g = {"failing": 3, "missing": 3, "not tested": 2, "partial": 1, "working": 0}, defaultdict(lambda: [0, 0])
+    for r in load("process-controls"):
+        if r["status"] not in w:
+            raise DataError(f"process-controls.csv: unknown status '{r['status']}'")
+        g[r["process"]][0] += w[r["status"]]
+        g[r["process"]][1] += 3
+    h("Internal audit plan for the next 12 months")
+    rk = sorted(g.items(), key=lambda t: (-t[1][0] / t[1][1], -t[1][0]))
+    table(["Order", "Process", "Gap score", "Suggested quarter"], [(i, k, pc(v[0] / v[1]), f"Quarter {min(4, (i - 1) * 4 // len(rk) + 1)}") for i, (k, v) in enumerate(rk, 1)])
+    note("gap score: failing or missing 3, not tested 2, partial 1, working 0, as a share of the worst possible. Adjust the order for money at stake.")
+
+
+@cmd("forecast-accuracy", "How close past forecasts were to the result")
+def c_acc(a):
+    rows, g = [r for r in load("forecast-log") if (r["actual"] or "").strip()], defaultdict(list)
+    h("Past forecasts against results")
+    for r in rows:
+        g[r["measure"]].append((num(r["forecast"]), num(r["actual"])))
+    table(["Measure", "Period", "Forecast", "Actual", "Actual minus forecast", "%"], [(r["measure"], r["period"], m(num(r["forecast"])), m(num(r["actual"])), m(num(r["actual"]) - num(r["forecast"])), pc(div(num(r["actual"]) - num(r["forecast"]), num(r["forecast"])))) for r in rows])
+    table(["Measure", "Average miss", "Bias"], [(k, pc(sum(abs(y - x) for x, y in v) / sum(abs(x) for x, _ in v)), "too optimistic" if all(y < x for x, y in v) else "too cautious" if all(y > x for x, y in v) else "mixed") for k, v in g.items()])
+
+
+@cmd("ownership", "Ownership now and after new money (--raise n, --value n)")
+def c_own(a):
+    rows = [(r["holder"], num(r["shares"])) for r in load("shareholders")]
+    T = sum(v for _, v in rows)
+    t = add([v for _, v in pnl_rows()[-12:]])
+    val = a.value or max(0, t["ebitda"] * assume("exit_multiple") - (sum(num(r["balance"]) for r in load("debt")) - cash_now()))
+    if val <= 0:
+        raise DataError("The value before new money is zero or less. Give one with --value")
+    new = T * a.raise_ / val
+    h(f"Ownership if {m(a.raise_)} is raised at a value of {m(val)} before the new money")
+    table(["Holder", "Shares", "Now", "After"], [(k, m(v), pc(v / T), pc(v / (T + new))) for k, v in rows] + [("New investor", m(new), "-", pc(new / (T + new)))])
+    note("the value uses the illustrative multiple unless you give one. This is not a valuation.")
+
+
 def main(argv=None):
     global MODE
     ap = argparse.ArgumentParser(description="Finance calculator", epilog="Run 'list' to see all commands.")
@@ -723,6 +999,8 @@ def main(argv=None):
     for k, d in dict(revenue=0, cost=0, margin=0, price=3, rate=7).items():
         ap.add_argument(f"--{k}", type=float, default=d)
     ap.add_argument("--late", type=int, default=0)
+    ap.add_argument("--raise", dest="raise_", type=float, default=250000)
+    ap.add_argument("--value", type=float, default=0)
     a = ap.parse_args(argv)
     if a.command == "list":
         for k, (_, t) in COMMANDS.items():
@@ -745,4 +1023,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.stderr.close()

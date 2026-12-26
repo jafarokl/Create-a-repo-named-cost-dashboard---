@@ -1,0 +1,6 @@
+system_or_process,owner,max_days_down,backup,last_restore_test,plan_written
+Accounting package,Finance manager,2,y,,n
+Orders sheet,Operations,1,n,,n
+Bank payments,Finance manager,1,y,2026-05-12,y
+Payroll,HR,5,y,2026-08-01,y
+Warehouse,Warehouse lead,3,n,,n

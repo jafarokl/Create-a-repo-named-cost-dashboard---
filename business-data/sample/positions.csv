@@ -1,0 +1,11 @@
+role,department,status,headcount,monthly_cost_each,start_month,avg_basic_salary,avg_years_service
+General manager,Management,filled,1,18000,,10000,7
+Sales head,Sales,filled,1,12000,,7000,5
+Sales staff,Sales,filled,5,5600,,3300,3
+Finance manager,Finance,filled,1,11000,,6500,6
+Finance staff,Finance,filled,3,5000,,3000,3
+Warehouse staff,Operations,filled,10,3000,,1800,4
+Operations lead,Operations,filled,1,9000,,5200,8
+IT and HR,Support,filled,2,7000,,4100,2
+Purchasing manager,Operations,planned,1,9000,2027-02,5400,0
+Credit controller,Finance,planned,1,5500,2027-01,3300,0

@@ -1,0 +1,16 @@
+id,area,document,owner,due_date,status
+A01,Planning,Trial balance and draft financial statements,,,not started
+A02,Planning,"Trade licence, ownership and board minutes",,,not started
+A03,Cash,Bank statements and bank confirmation letters,,,not started
+A04,Receivables,Customer balance confirmations and ageing,,,not started
+A05,Receivables,Expected credit loss calculation,,,not started
+A06,Inventory,Year-end stock count plan and count sheets,,,not started
+A07,Inventory,Slow-moving stock provision,,,not started
+A08,Fixed assets,Asset register tied to the ledger,,,not started
+A09,Payables,Supplier statements and unpaid bills after year end,,,not started
+A10,Revenue,"Contracts, rebate terms and cut-off tests",,,not started
+A11,Payroll,Payroll records and end-of-service calculation,,,not started
+A12,Tax,Corporate tax and VAT workings,,,not started
+A13,Debt,Loan agreements and covenant calculation,,,not started
+A14,Related parties,List of related parties and balances,,,not started
+A15,Going concern,12-month cash forecast and bank renewal evidence,,,not started

@@ -1,0 +1,7 @@
+party,type,country_risk,owner_known,last_screened,result
+Delta Wholesale,customer,medium,n,,not screened
+Alpha Retail,customer,low,y,2026-01-15,clear
+Kit Components Ltd,supplier,low,y,2026-02-10,clear
+Refill Supply Co,supplier,low,y,2024-11-03,clear
+Nova Advisory,supplier,unknown,n,,not screened
+Harbor Traders,customer,high,y,2026-03-20,possible match

@@ -7,6 +7,8 @@
 4. If the calculator says CANNOT CALCULATE, name the missing file and its columns. Do not fill the gap with a guess.
 5. Label anything not in the data **ASSUMPTION**. Ages and "days left" count from the latest date in `cash-position.csv`. State that date.
 
+6. For tax, VAT, payroll, audit, financial crime or climate questions, read `uae-rules.md` in the same folder as this file. Quote the date it was checked.
+
 **Writing**
 1. Answer first, in one or two sentences. Then the numbers. Then the reasons.
 2. Use plain words, short sentences and the currency in the active data's assumptions file. Explain any finance term in brackets.

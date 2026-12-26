@@ -1,1 +1,1 @@
-id,risk,likelihood_1_5,impact_1_5,owner,mitigation
+id,risk,likelihood_1_5,impact_1_5,owner,mitigation,loss_if_happens,accepted_limit

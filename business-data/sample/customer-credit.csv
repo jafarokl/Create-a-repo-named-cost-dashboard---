@@ -1,0 +1,9 @@
+customer,credit_limit,terms_days,insured_limit,last_reviewed
+Alpha Retail,300000,45,200000,2026-05-10
+Bright Stores,150000,30,100000,2026-04-02
+City Clinics,120000,30,0,2026-08-15
+Delta Wholesale,,60,0,
+Evergreen Schools,80000,30,0,2026-06-01
+Fast Online,60000,14,0,2026-09-12
+Gulf Hotels,60000,30,0,2025-02-20
+Harbor Traders,90000,45,50000,2026-03-18

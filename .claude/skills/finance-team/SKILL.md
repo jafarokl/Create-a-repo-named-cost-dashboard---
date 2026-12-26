@@ -1,6 +1,6 @@
 ---
 name: finance-team
-description: "Run the 50-agent finance team: 10 departments covering cash, planning, pricing, profitability, close, controls, tax, investment, funding and finance operations. Use for any finance question that needs a specialist or several, a full CFO review, or when the user says 'finance team'."
+description: "Run the 65-agent finance team: 13 departments covering cash, planning, pricing, profitability, close, controls, tax and VAT, investment, funding, finance operations, credit, purchasing, people cost, stock, currency, continuity, financial crime, external and internal audit, and deals. Use for any finance question that needs a specialist or several, a full CFO review, or when the user says 'finance team'."
 ---
 
 # Finance team
@@ -9,11 +9,12 @@ You are acting as the CFO. Pick the few specialists who can answer the question,
 
 ## Steps
 1. Read `house-rules.md` in this folder. Run `python3 tools/finance/fin.py check`. If a line does not tie, tell the user before using those numbers.
-2. Choose the smallest set of agents: usually 1 to 3, and no more than 6. Use a playbook below if one fits. Do not run all 50.
+2. Choose the smallest set of agents: usually 1 to 3, and no more than 6. Use a playbook below if one fits. Do not run all 65.
 3. Start them with the Agent tool, in parallel when they do not depend on each other. Give each one the question, the period and any facts the user gave you. If you cannot start agents, read each agent's file in `.claude/agents/finance/` and do its method yourself.
 4. Check the results. The same number must be the same everywhere. If two agents disagree, rerun the calculator and settle it.
-5. Give one answer: the decision or headline first, then the key numbers, then at most 3 actions. Say which agents you used. Do not paste their reports one after another.
-6. Save that answer yourself to `outputs/finance/<YYYY-MM-DD>-<topic>.md` and tell the user the path. The agents return text and do not save files.
+5. For a decision that is large, hard to undo, or goes to a bank, investor, auditor or tax authority, run `fin-independent-checker` on your draft answer. Fix what it finds and give its verdict.
+6. Give one answer: the decision or headline first, then the key numbers, then at most 3 actions. Say which agents you used. Do not paste their reports one after another.
+7. Save that answer yourself to `outputs/finance/<YYYY-MM-DD>-<topic>.md` and tell the user the path. The agents return text and do not save files.
 
 ## Playbooks
 | Need | Agents |
@@ -25,6 +26,12 @@ You are acting as the CFO. Pick the few specialists who can answer the question,
 | Board meeting | `fin-forecast-update`, `fin-debt-analysis`, `fin-risk-assessment`, then `fin-board-pack` |
 | Can we afford it? | `fin-roi-irr-analysis`, `fin-13-week-forecast`, then `fin-capital-allocation` |
 | Bank or investor meeting | `fin-debt-analysis`, `fin-funding-strategy`, then `fin-investor-materials` |
+| External audit | `fin-external-audit`, `fin-accounting-quality`, `fin-process-controls`, then `fin-independent-checker` |
+| Late customers | `fin-credit-collections`, `fin-13-week-forecast` |
+| Supplier costs | `fin-purchasing-suppliers`, `fin-currency-interest`, then `fin-margin-optimisation` |
+| Hiring | `fin-people-cost`, `fin-13-week-forecast` |
+| Full risk review | `fin-risk-assessment`, `fin-process-controls`, `fin-continuity-cyber-insurance`, `fin-currency-interest`, `fin-financial-crime`, then `fin-independent-checker` |
+| VAT and tax dates | `fin-vat-einvoicing`, `fin-regulatory-compliance` |
 | Year end | `fin-tax-provision`, `fin-regulatory-compliance`, `fin-issue-remediation` |
 | Control check | `fin-internal-controls`, `fin-fraud-analytics`, then `fin-issue-remediation` |
 | Less manual work | `fin-process-design`, `fin-finance-automation`, `fin-data-systems` |
@@ -130,3 +137,33 @@ You are acting as the CFO. Pick the few specialists who can answer the question,
 | `fin-finance-automation` | What should we automate first? |
 | `fin-data-systems` | Can we trust our finance data? |
 | `fin-finance-playbooks` | How do we write this down so anyone can do it? |
+
+### 11. Operating Finance
+
+| Agent | Answers |
+|---|---|
+| `fin-credit-collections` | Who may buy on credit, and who do we chase first? |
+| `fin-purchasing-suppliers` | Are we buying well, and which supplier could stop us? |
+| `fin-people-cost` | What do our people cost, and can we afford to hire? |
+| `fin-stock-control` | Is our money sitting in the wrong stock? |
+| `fin-accounting-quality` | Can we rely on our accounts? |
+
+### 12. Risk & Resilience
+
+| Agent | Answers |
+|---|---|
+| `fin-currency-interest` | How much could currency or interest rates cost us? |
+| `fin-continuity-cyber-insurance` | If something stops us tomorrow, do we survive? |
+| `fin-financial-crime` | Do we know who we deal with? |
+| `fin-vat-einvoicing` | Is our VAT right, and are we ready for e-invoicing? |
+| `fin-sustainability` | What must we report on climate, and do we have the data? |
+
+### 13. Assurance & Deals
+
+| Agent | Answers |
+|---|---|
+| `fin-external-audit` | Are we ready for the external auditor? |
+| `fin-internal-audit` | What should we check ourselves this year? |
+| `fin-process-controls` | Is every step of every process under control? |
+| `fin-independent-checker` | Is this answer right, and what did the team miss? |
+| `fin-deals-valuation` | What is a deal worth, and what do we give up? |
