@@ -1,0 +1,7 @@
+id,risk,likelihood_1_5,impact_1_5,owner,mitigation
+R1,Delta Wholesale pays late or defaults,4,4,Credit control,Credit limit not set
+R2,Input costs rise again,4,3,Purchasing,Second supplier being quoted
+R3,Overdraft not renewed in March 2027,2,5,CFO,No talks started
+R4,Payment fraud through changed bank details,3,4,Finance manager,Call-back rule not tested
+R5,Key accountant leaves during close,2,3,Finance manager,No written close guide
+R6,Gulf Hotels keeps shrinking,4,2,Sales head,Account review planned

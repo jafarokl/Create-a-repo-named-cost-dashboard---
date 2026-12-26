@@ -1,0 +1,9 @@
+item,direction,amount,frequency,next_date
+Payroll,out,137000,monthly,2026-12-28
+Rent,out,18500,monthly,2026-12-01
+Marketing,out,18000,monthly,2026-12-20
+Software,out,7600,monthly,2026-12-05
+Other overheads,out,23000,monthly,2026-12-15
+Term loan payment,out,18500,monthly,2026-12-30
+Vehicle lease,out,4200,monthly,2026-12-15
+Annual insurance,out,36000,once,2027-01-15

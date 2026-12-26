@@ -1,0 +1,6 @@
+id,issue,source,severity,owner,due_date,status
+I1,Payments above limit with one approver,Control C01,high,Finance manager,2026-10-31,open
+I2,Discounts above 15% without approval,Control C04,high,Sales head,2026-11-15,open
+I3,Leaver accounts still active,Control C07,medium,IT,2026-12-15,in progress
+I4,Annual accounts filed late,Tax calendar,medium,Accountant,2026-12-31,open
+I5,Stock count differences not explained,Control C06,low,Warehouse lead,2026-08-31,closed

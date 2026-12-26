@@ -1,0 +1,11 @@
+workday,task,owner,depends_on,status
+1,Cut-off: sales and purchases,Accountant,,done
+2,Bank reconciliation,Accountant,,done
+2,Payroll journal,HR,,done
+3,Receivables and payables reconciliation,AP clerk,Cut-off: sales and purchases,done
+4,Stock valuation,Warehouse lead,Cut-off: sales and purchases,late
+4,Accruals and prepayments,Accountant,Cut-off: sales and purchases,in progress
+5,Depreciation and interest,Accountant,,done
+6,Tax estimate,Accountant,Accruals and prepayments,not started
+7,Management P&L review,CFO,Tax estimate,not started
+8,Management report issued,CFO,Management P&L review,not started

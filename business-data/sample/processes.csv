@@ -1,0 +1,8 @@
+process,team,volume_per_month,minutes_each,error_rate_pct,automatable_pct,systems,one_off_cost
+Supplier invoice entry,Finance,420,9,4,75,Email + accounting,6000
+Bank reconciliation,Finance,650,2,1,80,Bank portal + accounting,3000
+Customer invoicing,Finance,230,7,2,60,Orders sheet + accounting,4500
+Expense claims,Finance,95,14,8,65,Paper + accounting,2500
+Payment reminders,Finance,140,6,3,90,Email,1200
+Management report,Finance,1,1500,5,50,Spreadsheets,5000
+Order entry,Operations,900,5,3,55,Email + orders sheet,9000

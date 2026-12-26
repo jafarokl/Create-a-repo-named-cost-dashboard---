@@ -20,6 +20,9 @@ Twelve practical systems that run on **your own business data**, organised as fo
 3. **Or run a system directly** with its slash command, e.g. `/monday-review`.
 4. Reports are saved in `outputs/<head>/` so the next run (and the CEO) can build on them.
 
+## The CFO's finance team: 10 departments, 50 agents
+Ask `/finance-team <your question>`, for example `/finance-team cash is tight, what do we do?`. See [FINANCE-TEAM.md](FINANCE-TEAM.md).
+
 ## Suggested rhythm
 - **Daily:** `/connected-desk`
 - **Monday:** `/monday-review`

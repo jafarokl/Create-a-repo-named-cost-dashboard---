@@ -1,0 +1,14 @@
+key,value,note
+currency,USD,display only
+tax_rate_pct,20,illustrative - confirm with your adviser
+discount_rate_pct,12,hurdle rate for investments
+min_cash,200000,minimum cash buffer
+capital_budget,300000,maximum to invest next year
+revenue_growth_pct,6,base case for next 12 months
+cost_inflation_pct,3,overheads next 12 months
+approval_limit,5000,payments above this need second approval
+hourly_cost,32,loaded cost of one staff hour
+cost_per_order,38,order handling
+cost_per_delivery,85,delivery
+cost_per_support_hour,45,customer support
+exit_multiple,5.5,illustrative EV/EBITDA multiple
