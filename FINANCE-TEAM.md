@@ -28,8 +28,8 @@ The CFO picks one to six specialists, checks their work and gives you one answer
 
 ## Switch to your own numbers
 1. **Make this repository private first.** On GitHub: Settings, General, Danger Zone, Change visibility.
-2. Fill in the CSV files in `business-data/finance/`. The column names are already there, and `business-data/sample/` shows a filled-in example of each.
-   Start with six: `cash-position`, `receivables`, `payables`, `recurring-cash`, `monthly-pnl`, `assumptions`. Delete the two example rows in `transactions.csv`.
+2. Fill in [the starter workbook](finance-starter.xlsx): 8 tabs. Load it with `python3 tools/finance/starter.py load <file>`, or upload it in a Claude Code chat and ask Claude to load it. This gives you cash, the 13-week forecast, scenarios, a 12-month plan, tax dates and debt.
+   Add more later in `business-data/finance/`: `balance-sheet` and `budget`, then `sales`, then `customer-service`, then the rest. `business-data/sample/` shows a filled-in example of each.
 3. Change the word in `business-data/ACTIVE-DATA.txt` from `sample` to `real`.
 4. Run `python3 tools/finance/fin.py check`. It needs the balance sheet, debt and sales files too. An agent whose file is empty tells you what is missing.
 

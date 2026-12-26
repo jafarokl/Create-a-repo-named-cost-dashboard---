@@ -83,5 +83,38 @@ class Team(unittest.TestCase):
             self.assertEqual(r.read_text().split("\n")[0], s.read_text().split("\n")[0], s.name)
 
 
+class Starter(unittest.TestCase):
+    def test_eight_tabs_run_the_first_agents(self):
+        try:
+            import openpyxl
+        except ImportError:
+            self.skipTest("openpyxl not installed")
+        import csv, tempfile
+        import starter
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            x = Path(d) / "s.xlsx"
+            starter.make(x)
+            self.assertEqual(starter.load(x, Path(d) / "out"), 1)  # blank file is refused
+            self.assertFalse((Path(d) / "out").exists())
+            wb = openpyxl.load_workbook(x)
+            for n in starter.TABS:
+                if n in starter.NONE:
+                    continue  # a business with no loans or tax dates
+                with open(ROOT / f"business-data/sample/{n}.csv") as f:
+                    rows = list(csv.reader(f))[1:]
+                for i, r in enumerate(rows, 3):
+                    for j, v in enumerate(r, 1):
+                        wb[n].cell(i, j).value = v
+            wb.save(x)
+            self.assertEqual(starter.load(x, Path(d) / "out"), 0)
+            old = fin.FOLDERS["real"]
+            fin.FOLDERS["real"] = Path(d) / "out"
+            try:
+                for c in ("cash", "forecast13", "scenarios", "plan", "pnl", "tax", "debt"):
+                    self.assertEqual(run(c, "--data", "real")[0], 0, c)
+            finally:
+                fin.FOLDERS["real"] = old
+
+
 if __name__ == "__main__":
     unittest.main()
