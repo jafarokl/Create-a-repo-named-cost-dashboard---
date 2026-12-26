@@ -92,6 +92,9 @@ def main(argv):
         mode = "sample" if sample else "real"
         fin.ROOT, fin.FOLDERS = t, {mode: t / "workbook"}
         print("**SAMPLE DATA - not your numbers**" if sample else f"Data: your workbook {book.name}")
+        fin.MODE = mode
+        cur = [r["value"] for r in fin.load("assumptions") if r["key"] == "currency"]
+        print(f"Currency: {cur[0] if cur and cur[0] else 'NOT GIVEN, ask the user'}")
         for j in filter(None, jobs):
             print(f"\n## {' '.join(j)}\n")
             buf = io.StringIO()

@@ -1,0 +1,41 @@
+AI FINANCE TEAM FOR MICROSOFT COPILOT (paid work version)
+All 65 specialists. One agent. One upload.
+
+BUILD IT (on a computer)
+1. Unzip this kit. Do NOT unzip the file that starts with 2-UPLOAD.
+2. Open https://m365.cloud.microsoft and sign in with your work account.
+3. Agents & Skills > New agent > Skip to configure.
+4. Name:         CFO Finance Team
+5. Description:  Answers finance questions for a business owner: cash, profit, budget, tax, audit, risk and controls. Uses the finance workbook the user attaches.
+6. Instructions: paste everything from 1-PASTE-INTO-INSTRUCTIONS.txt
+7. Model:        Think deeper
+8. Turn on:      Create documents, charts, and code
+9. Skills > Add: upload 2-UPLOAD-THIS-SKILL-finance-team.zip
+10. Knowledge:   leave empty
+
+TEST IT (Try it tab)
+Ask:  Use the sample company. How much cash do we have, and what is the lowest point in the next 13 weeks?
+Must show:  cash 54,548   lowest point -91,855   and the words SAMPLE DATA
+Correct?  Select Create.
+Not correct?  Do not use real numbers yet.
+
+USE IT
+1. Fill in the 8 blue tabs of finance-workbook-blank.xlsx. Grey tabs can wait.
+2. Open the agent, start a new chat, attach the workbook with +.
+3. Ask:  Cash is tight. What do we do?
+4. The first line must NOT say SAMPLE DATA.
+5. Check important figures before you act.
+
+GOOD QUESTIONS
+- How did last month go?
+- Why is our profit falling?
+- Who is paying late, and who do we chase first?
+- Can we afford two new people?
+- Are we ready for the external auditor?
+- Do a full risk review.
+
+SAFETY
+- Ask your finance head or IT before using real company numbers.
+- No bank account numbers, ID numbers or staff names.
+- AI makes mistakes. Tax, audit and legal work needs a qualified professional.
+- Independent project, not made or endorsed by Microsoft or Anthropic.

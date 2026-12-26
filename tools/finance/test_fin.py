@@ -159,10 +159,20 @@ class Copilot(unittest.TestCase):
         for word in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", re.search(r"# Playbooks.*?# How", (self.d / "AGENT-INSTRUCTIONS.txt").read_text(), re.S).group(0)):
             self.assertTrue(word in self.names or (self.d / "x" / f"finance-{word}").exists(), word)
 
+    def test_one_pack_has_everyone(self):
+        import build_copilot
+        f = build_copilot.one_pack()
+        methods = re.findall(r"^### (.+)$", "".join(t for n, t in f.items() if n != "SKILL.md"), re.M)
+        self.assertEqual(sorted(methods), sorted(self.names))
+        self.assertTrue(all(f"- `{n}`:" in f["SKILL.md"] for n in self.names))
+        self.assertLess(len(f["SKILL.md"]), 20000)
+        self.assertLess(len(build_copilot.one_instructions()), 8000)
+
     def test_same_numbers_as_original(self):
         jobs = " + ".join(fin.COMMANDS).split()
         code, out = self.go(*jobs)
         self.assertEqual(code, 0, out[-500:])
+        self.assertIn("Currency: USD", out)
         got = re.split(r"\n## .+\n", out)[1:]
         for c, g in zip(fin.COMMANDS, got):
             want = run(c, "--data", "sample")[1].split("\n", 1)[1].replace(".csv", "")

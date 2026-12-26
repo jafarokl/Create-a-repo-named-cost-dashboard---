@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the Microsoft Copilot kit: python3 tools/finance/build_copilot.py <folder>
+       one upload:       python3 tools/finance/build_copilot.py --one <folder>
 
 Writes 8 skill packs (.zip), the agent instructions, a sample and a blank workbook, and the guide.
 Reads only the agent files, the calculator and business-data/sample/. Never business-data/finance/.
@@ -148,6 +149,56 @@ def workbook(sample):
     return wb
 
 
+def one_pack():
+    """The same 65 specialists as one skill: SKILL.md lists them, one file per group holds the methods."""
+    files, roster = {}, []
+    for key, (_, desc) in PACKS.items():
+        names, text = skill(key)
+        files[f"specialists/{key}.md"] = f"# {key}\n\n" + text.split("## Specialists\n\n", 1)[1]
+        roster.append(f"### `specialists/{key}.md`\n" + text.split("## Choose a specialist\n", 1)[1].split("\n\n## Specialists", 1)[0])
+    run = re.search(r"## Run the calculator.*?(?=\n## Choose)", text, re.S).group(0)
+    files["SKILL.md"] = f"""---
+name: finance-team
+description: "A finance team of 65 specialists with a calculator. Use for every finance question: cash, forecast, budget, prices, profit, month-end, board, tax, VAT, loans, investors, suppliers, stock, hiring, risk, fraud, controls, external audit."
+---
+
+# Finance team
+
+{run}
+## Choose specialists
+Pick 1 to 3, never more than 6. Then open the file named above each list and follow that specialist's method.
+
+""" + "\n\n".join(roster) + "\n"
+    return files
+
+
+def one_instructions():
+    t = (SRC / "copilot/AGENT-INSTRUCTIONS.txt").read_text()
+    for a, b in [("inside your 8 skills", "inside your finance-team skill"),
+                 ("Open the skill that holds each specialist. Follow the specialist's method and run its commands. Every skill has the full calculator, so you can run any command from the skill you are in.", "Open the finance-team skill, then the file in its specialists folder that holds each specialist. Follow the method and run its commands."),
+                 ("# Playbooks (skill: specialists)", "# Playbooks (file in the specialists folder: specialists)"), ("in uae-rules.md in each skill", "in uae-rules.md in the skill")]:
+        assert a in t, a
+        t = t.replace(a, b)
+    return t
+
+
+def build_one(out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    workbook(True).save(out / "finance-workbook-SAMPLE.xlsx")
+    workbook(False).save(out / "finance-workbook-blank.xlsx")
+    (out / "1-PASTE-INTO-INSTRUCTIONS.txt").write_text(one_instructions())
+    (out / "0-START-HERE.txt").write_bytes((SRC / "copilot/START-HERE.txt").read_bytes())
+    files = one_pack()
+    assert len(files["SKILL.md"]) < 20000
+    with zipfile.ZipFile(out / "2-UPLOAD-THIS-SKILL-finance-team.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for n, t in files.items():
+            z.writestr(n, t)
+        z.writestr("uae-rules.md", (ROOT / ".claude/skills/finance-team/uae-rules.md").read_text())
+        for f, n in [(SRC / "copilot/run.py", "run.py"), (SRC / "fin.py", "fin.py"), (SRC / "starter.py", "starter.py"), (out / "finance-workbook-SAMPLE.xlsx", "sample.xlsx")]:
+            z.write(f, f"scripts/{n}")
+
+
 def build(out):
     out = Path(out)
     (out / "skills").mkdir(parents=True, exist_ok=True)
@@ -171,6 +222,8 @@ def build(out):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--one":
+        sys.exit(build_one(sys.argv[2]))
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     print(f"{len(build(sys.argv[1]))} specialists in {len(PACKS)} skill packs")
