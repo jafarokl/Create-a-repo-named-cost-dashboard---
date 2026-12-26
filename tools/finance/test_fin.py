@@ -106,6 +106,29 @@ class Operations(unittest.TestCase):
         self.assertIn("BREACH EXPECTED", run("debt", "--data", "sample")[1])
 
 
+class Kit(unittest.TestCase):
+    def test_no_real_data_in_kit(self):
+        if not (ROOT / "tools/finance/build_kit.py").exists():
+            self.skipTest("this is the kit")
+        import build_kit, shutil, tempfile, zipfile
+        mark = "PRIVATE" + "-7731"  # split, because this test file is itself in the kit
+        with tempfile.TemporaryDirectory() as d:
+            fake = Path(d) / "repo"
+            shutil.copytree(ROOT, fake, ignore=shutil.ignore_patterns(".git"))
+            (fake / "business-data/finance/cash-position.csv").write_text(f"date,account,balance\n2026-01-01,{mark},1\n")
+            (fake / "business-data/company-profile.md").write_text(mark)
+            (fake / "business-data/ACTIVE-DATA.txt").write_text("real")
+            old, build_kit.ROOT = build_kit.ROOT, fake
+            try:
+                build_kit.build(Path(d) / "k.zip")
+            finally:
+                build_kit.ROOT = old
+            with zipfile.ZipFile(Path(d) / "k.zip") as z:
+                text = b"".join(z.read(n) for n in z.namelist())
+                self.assertNotIn(mark.encode(), text)
+                self.assertEqual(z.read("ai-finance-team/business-data/ACTIVE-DATA.txt"), b"sample\n")
+
+
 class Starter(unittest.TestCase):
     def test_eight_tabs_run_the_first_agents(self):
         try:
