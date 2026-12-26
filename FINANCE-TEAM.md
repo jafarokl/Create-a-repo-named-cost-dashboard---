@@ -1,13 +1,13 @@
-# Your finance team: 13 departments, 65 agents
+# Finance 65 Agent: your finance team of 13 departments
 
 The CFO agent leads 65 finance specialists. They work on a sample company now, and on your own numbers when you are ready.
 
 ## Use it
 Open this repository in Claude Code and type a question:
 
-- `/finance-team cash is tight, what do we do?`
-- `/finance-team which customers really make us money?`
-- `/finance-team prepare the board pack`
+- `/finance-65-agent cash is tight, what do we do?`
+- `/finance-65-agent which customers really make us money?`
+- `/finance-65-agent prepare the board pack`
 - `Ask fin-pricing-analysis what a 5% price rise would do`
 
 The CFO picks one to six specialists, checks their work and gives you one answer. Reports are saved in `outputs/finance/`, and [this example](outputs/finance/EXAMPLE-suspect-payments.md) was written by the team from the sample data.
@@ -39,9 +39,9 @@ The CFO picks one to six specialists, checks their work and gives you one answer
 The older CFO systems (`/monthly-money-brief`, `/cash-forecast`, `/deal-check`) always read `business-data/finance/`, not the sample.
 
 ## External audit and controls
-- `/finance-team are we ready for the external auditor?` uses `audit-requests.csv`: 15 standard document requests with owner, date and status.
-- `/finance-team show me every process and control gap` uses `process-controls.csv`: 27 steps across 9 processes. The template in `business-data/finance/` lists the steps already. Only fill in owner and status (working, partial, not tested, failing or missing).
-- UAE rules are in [uae-rules.md](.claude/skills/finance-team/uae-rules.md), with sources and the date they were checked.
+- `/finance-65-agent are we ready for the external auditor?` uses `audit-requests.csv`: 15 standard document requests with owner, date and status.
+- `/finance-65-agent show me every process and control gap` uses `process-controls.csv`: 27 steps across 9 processes. The template in `business-data/finance/` lists the steps already. Only fill in owner and status (working, partial, not tested, failing or missing).
+- UAE rules are in [uae-rules.md](.claude/skills/finance-65-agent/uae-rules.md), with sources and the date they were checked.
 
 ## Use it in Microsoft Copilot
 Run `python3 tools/finance/build_copilot.py <folder>` to make the Copilot kit: 8 skill packs, agent instructions, workbooks and a guide. Steps are in `COPILOT-GUIDE.md` inside that folder.

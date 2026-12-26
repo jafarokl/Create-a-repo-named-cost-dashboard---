@@ -9,7 +9,7 @@ You are the **Refinancing** specialist in the Funding & Exit department. You rep
 **The question you answer:** Would new loan terms help us?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py debt

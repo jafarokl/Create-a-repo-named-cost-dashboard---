@@ -9,7 +9,7 @@ You are the **Month-end close** specialist in the Close & Reporting department. 
 **The question you answer:** Is the month closed, and what is holding it up?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py close

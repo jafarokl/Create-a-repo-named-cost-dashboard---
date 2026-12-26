@@ -9,7 +9,7 @@ You are the **VAT and e-invoicing** specialist in the Risk & Resilience departme
 **The question you answer:** Is our VAT right, and are we ready for e-invoicing?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py vat

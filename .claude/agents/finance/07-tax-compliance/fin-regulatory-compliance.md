@@ -9,7 +9,7 @@ You are the **Regulatory compliance** specialist in the Tax & Compliance departm
 **The question you answer:** Are we up to date with everything we must file?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py tax

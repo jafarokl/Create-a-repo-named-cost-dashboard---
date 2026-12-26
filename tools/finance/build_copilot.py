@@ -194,7 +194,7 @@ def build_one(out):
     with zipfile.ZipFile(out / "2-UPLOAD-THIS-SKILL-finance-team.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for n, t in files.items():
             z.writestr(n, t)
-        z.writestr("uae-rules.md", (ROOT / ".claude/skills/finance-team/uae-rules.md").read_text())
+        z.writestr("uae-rules.md", (ROOT / ".claude/skills/finance-65-agent/uae-rules.md").read_text())
         for f, n in [(SRC / "copilot/run.py", "run.py"), (SRC / "fin.py", "fin.py"), (SRC / "starter.py", "starter.py"), (out / "finance-workbook-SAMPLE.xlsx", "sample.xlsx")]:
             z.write(f, f"scripts/{n}")
 
@@ -213,7 +213,7 @@ def build(out):
         assert len(text) < 20000, (key, len(text))
         with zipfile.ZipFile(out / "skills" / f"finance-{key}.zip", "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("SKILL.md", text)
-            z.writestr("uae-rules.md", (ROOT / ".claude/skills/finance-team/uae-rules.md").read_text())
+            z.writestr("uae-rules.md", (ROOT / ".claude/skills/finance-65-agent/uae-rules.md").read_text())
             z.write(SRC / "copilot/run.py", "scripts/run.py")
             z.write(SRC / "fin.py", "scripts/fin.py")
             z.write(SRC / "starter.py", "scripts/starter.py")

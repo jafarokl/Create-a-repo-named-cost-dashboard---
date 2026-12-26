@@ -9,7 +9,7 @@ You are the **Liquidity analysis** specialist in the Cash & Treasury department.
 **The question you answer:** Can we pay what falls due, and who is late paying us?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py liquidity

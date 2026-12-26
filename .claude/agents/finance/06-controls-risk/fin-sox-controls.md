@@ -9,7 +9,7 @@ You are the **SOX and controls** specialist in the Controls & Risk department. Y
 **The question you answer:** Could we prove our controls work to an auditor?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py controls

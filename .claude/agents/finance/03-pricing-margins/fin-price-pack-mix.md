@@ -9,7 +9,7 @@ You are the **Price-pack mix** specialist in the Pricing & Margins department. Y
 **The question you answer:** Are we selling the right mix of products and packs?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py mix

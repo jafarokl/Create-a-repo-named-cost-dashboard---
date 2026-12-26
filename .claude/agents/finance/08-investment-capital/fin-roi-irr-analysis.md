@@ -9,7 +9,7 @@ You are the **ROI and IRR analysis** specialist in the Investment & Capital depa
 **The question you answer:** Is this investment worth it?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py invest

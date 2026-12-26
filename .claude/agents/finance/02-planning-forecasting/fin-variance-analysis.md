@@ -9,7 +9,7 @@ You are the **Variance analysis** specialist in the Planning & Forecasting depar
 **The question you answer:** Why did we miss or beat the budget?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py variance

@@ -9,7 +9,7 @@ You are the **Transfer pricing** specialist in the Tax & Compliance department. 
 **The question you answer:** Are charges between our companies defendable?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py transfer-pricing

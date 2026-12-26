@@ -9,7 +9,7 @@ You are the **Board pack** specialist in the Close & Reporting department. You r
 **The question you answer:** What does the board need to know and decide?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py kpis

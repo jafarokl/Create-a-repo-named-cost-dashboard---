@@ -9,7 +9,7 @@ You are the **People cost and hiring** specialist in the Operating Finance depar
 **The question you answer:** What do our people cost, and can we afford to hire?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py people

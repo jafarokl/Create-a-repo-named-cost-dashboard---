@@ -9,7 +9,7 @@ You are the **Forecast update** specialist in the Planning & Forecasting departm
 **The question you answer:** Where will we finish the year?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py forecast

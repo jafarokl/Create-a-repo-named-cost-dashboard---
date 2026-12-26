@@ -9,7 +9,7 @@ You are the **Cost to serve** specialist in the Profitability Analytics departme
 **The question you answer:** What does each customer cost us to look after?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py cost-to-serve

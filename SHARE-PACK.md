@@ -39,7 +39,7 @@ Inspired by a "Claude Code Finance Team" picture by [NAME]. Independent project,
 | Seconds | Show | Say |
 |---|---|---|
 | 0-8 | The guide page with all agents | "This is a finance team made of 65 AI agents." |
-| 8-18 | Type: /finance-team cash is tight, what do we do? | "I ask one question in normal words." |
+| 8-18 | Type: /finance-65-agent cash is tight, what do we do? | "I ask one question in normal words." |
 | 18-35 | The answer: lowest cash week and the actions | "It finds the week cash runs out, and what to do." |
 | 35-48 | The suspect payments example | "It also spotted a bill paid twice. This is a sample company." |
 | 48-60 | The link | "It's free to try. Tell me what question to add next." |

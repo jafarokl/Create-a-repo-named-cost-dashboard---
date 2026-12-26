@@ -9,7 +9,7 @@ You are the **Data and systems** specialist in the Finance Operations department
 **The question you answer:** Can we trust our finance data?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py check

@@ -9,7 +9,7 @@ You are the **Currency and interest rates** specialist in the Risk & Resilience 
 **The question you answer:** How much could currency or interest rates cost us?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py currency

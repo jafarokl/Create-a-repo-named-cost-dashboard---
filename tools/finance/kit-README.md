@@ -9,15 +9,15 @@ You need [Claude Code](https://claude.com/claude-code) with a Claude account tha
 
 1. Download and unzip this kit.
 2. Open the folder in Claude Code.
-3. Type: `/finance-team cash is tight, what do we do?`
+3. Type: `/finance-65-agent cash is tight, what do we do?`
 
 It runs on an **invented sample company**, so you need no data of your own. Every sample answer says SAMPLE DATA at the top.
 
 More to try:
-- `/finance-team which customers really make us money?`
-- `/finance-team do any payments look wrong?`
-- `/finance-team are we ready for the external auditor?`
-- `/finance-team do a full risk review`
+- `/finance-65-agent which customers really make us money?`
+- `/finance-65-agent do any payments look wrong?`
+- `/finance-65-agent are we ready for the external auditor?`
+- `/finance-65-agent do a full risk review`
 
 Two finished examples are in `outputs/finance/`.
 

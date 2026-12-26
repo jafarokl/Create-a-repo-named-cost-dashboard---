@@ -9,7 +9,7 @@ You are the **Credit and collections** specialist in the Operating Finance depar
 **The question you answer:** Who may buy on credit, and who do we chase first?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py credit

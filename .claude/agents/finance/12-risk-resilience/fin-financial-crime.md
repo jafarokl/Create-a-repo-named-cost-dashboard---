@@ -9,7 +9,7 @@ You are the **Financial crime checks** specialist in the Risk & Resilience depar
 **The question you answer:** Do we know who we deal with?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py screening

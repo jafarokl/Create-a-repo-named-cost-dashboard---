@@ -9,7 +9,7 @@ You are the **Working capital** specialist in the Cash & Treasury department. Yo
 **The question you answer:** How much cash can we free from invoices, stock and supplier terms?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py working-capital

@@ -9,7 +9,7 @@ You are the **Deals, valuation and ownership** specialist in the Assurance & Dea
 **The question you answer:** What is a deal worth, and what do we give up?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py exit

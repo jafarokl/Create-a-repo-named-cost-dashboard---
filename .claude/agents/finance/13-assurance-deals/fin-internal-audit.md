@@ -9,7 +9,7 @@ You are the **Internal audit** specialist in the Assurance & Deals department. Y
 **The question you answer:** What should we check ourselves this year?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py audit-plan

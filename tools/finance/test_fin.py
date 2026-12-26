@@ -65,7 +65,7 @@ class Team(unittest.TestCase):
     def test_all_agents_valid(self):
         files = sorted((ROOT / ".claude/agents/finance").glob("*/fin-*.md"))
         self.assertEqual(len(files), 65)
-        skill = (ROOT / ".claude/skills/finance-team/SKILL.md").read_text()
+        skill = (ROOT / ".claude/skills/finance-65-agent/SKILL.md").read_text()
         names = set()
         for f in files:
             t = f.read_text()

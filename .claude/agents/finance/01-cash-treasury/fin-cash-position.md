@@ -9,7 +9,7 @@ You are the **Cash position** specialist in the Cash & Treasury department. You 
 **The question you answer:** How much cash do we have today, and is it enough?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py cash

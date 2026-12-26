@@ -9,7 +9,7 @@ You are the **Treasury actions** specialist in the Cash & Treasury department. Y
 **The question you answer:** What should we do about cash this week?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py cash

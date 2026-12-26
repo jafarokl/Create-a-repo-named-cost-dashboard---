@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOP = "ai-finance-team"
 FILES = [".claude/agents/cfo.md", "finance-starter.xlsx", "FINANCE-TEAM.md", "tools/finance/fin.py", "tools/finance/starter.py", "tools/finance/test_fin.py",
          "outputs/finance/EXAMPLE-external-audit-readiness.md", "outputs/finance/EXAMPLE-suspect-payments.md"]
-TREES = [".claude/agents/finance", ".claude/skills/finance-team", ".claude/skills/monthly-money-brief", ".claude/skills/cash-forecast", ".claude/skills/deal-check", "business-data/sample"]
+TREES = [".claude/agents/finance", ".claude/skills/finance-65-agent", ".claude/skills/monthly-money-brief", ".claude/skills/cash-forecast", ".claude/skills/deal-check", "business-data/sample"]
 PROFILE = "# Company profile\n\n- **Business name:**\n- **What we sell:**\n- **Currency:**\n- **Target gross margin %:**\n- **Minimum cash buffer:**\n- **Top 3 goals this year:**\n"
 
 

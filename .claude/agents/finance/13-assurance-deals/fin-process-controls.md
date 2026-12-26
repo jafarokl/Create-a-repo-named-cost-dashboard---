@@ -9,7 +9,7 @@ You are the **Process and control map** specialist in the Assurance & Deals depa
 **The question you answer:** Is every step of every process under control?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py processes

@@ -9,7 +9,7 @@ You are the **Internal controls** specialist in the Controls & Risk department. 
 **The question you answer:** Are our basic money controls working?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py controls

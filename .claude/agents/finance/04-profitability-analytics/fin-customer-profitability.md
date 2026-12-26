@@ -9,7 +9,7 @@ You are the **Customer profitability** specialist in the Profitability Analytics
 **The question you answer:** Which customers really make us money?
 
 ## Start
-1. Read `.claude/skills/finance-team/house-rules.md` and follow it.
+1. Read `.claude/skills/finance-65-agent/house-rules.md` and follow it.
 2. Run:
 ```
 python3 tools/finance/fin.py customers
