@@ -1,0 +1,4 @@
+currency,rate_to_base,receivable,payable,net_12m_flow,pegged_to_base,hedged_amount
+EUR,1.1,0,118000,-1310000,n,0
+AED,0.2723,410000,820000,-900000,y,0
+GBP,1.27,36000,0,145000,n,0

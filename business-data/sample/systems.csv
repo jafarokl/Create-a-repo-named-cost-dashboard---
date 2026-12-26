@@ -1,0 +1,6 @@
+system,used_for,monthly_cost,owner,feeds,data_issue
+Accounting package,"Ledger, invoices, payments",420,Accountant,Management report,Customer names differ from orders sheet
+Orders sheet,Orders and deliveries,0,Operations,Accounting package,Manual re-typing
+Bank portal,Payments and statements,60,Finance manager,Accounting package,Statement downloaded by hand
+Payroll service,Salaries,310,HR,Accounting package,
+Spreadsheets,"Forecast, KPIs, reports",90,Finance manager,,No version control

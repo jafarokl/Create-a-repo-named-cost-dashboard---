@@ -1,0 +1,4 @@
+source,scope,unit,annual_quantity,kg_co2e_per_unit,factor_source
+"Diesel, own vehicles",1,litre,42000,2.7,illustrative
+Electricity,2,kWh,310000,0.4,illustrative
+Freight by suppliers,3,tonne-km,1900000,0.1,illustrative

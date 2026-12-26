@@ -1,0 +1,7 @@
+period_end,box,description,direction,net_amount,rate_pct,vat_amount,evidence
+2026-11-30,1,Local sales at 5%,out,1915528,5,95776,y
+2026-11-30,4,Exports at 0%,out,145000,0,0,n
+2026-11-30,9,Local purchases,in,640000,5,32000,y
+2026-11-30,9,Imports (reverse charge),in,620000,5,31000,y
+2026-11-30,3,Imports (reverse charge),out,620000,5,31000,y
+2026-11-30,9,Client entertainment,in,9000,5,450,n

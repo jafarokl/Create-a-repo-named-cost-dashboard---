@@ -1,0 +1,9 @@
+id,area,control,owner,frequency,key,last_tested,result
+C01,Payments,Two people approve payments above the limit,Finance manager,each payment,y,2026-09-15,fail
+C02,Payments,Supplier bank-detail changes confirmed by phone,AP clerk,each change,y,,not tested
+C03,Cash,Bank reconciled monthly and reviewed,Accountant,monthly,y,2026-10-10,pass
+C04,Revenue,Discounts above 15% approved by the CFO,Sales head,each deal,y,2026-08-20,fail
+C05,Payroll,Payroll changes reviewed before the run,HR,monthly,y,2026-10-22,pass
+C06,Inventory,Quarterly stock count,Warehouse lead,quarterly,n,2026-06-30,pass
+C07,Systems,Leaver access removed within 24 hours,IT,each leaver,y,2026-07-05,fail
+C08,Close,Journals reviewed by a second person,Finance manager,monthly,y,2026-10-08,pass

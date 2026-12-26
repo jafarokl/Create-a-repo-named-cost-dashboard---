@@ -1,0 +1,4 @@
+from_entity,to_entity,service,annual_cost_base,annual_charge,benchmark_low_pct,benchmark_high_pct
+Head Office,Trading Entity,Management services,240000,252000,4,8
+Trading Entity,Services Entity,Shared warehouse,90000,108000,5,10
+Head Office,Services Entity,Software recharge,36000,36000,3,7

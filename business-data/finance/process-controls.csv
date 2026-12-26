@@ -1,0 +1,28 @@
+id,process,step,risk,control,type,owner,evidence,control_id,status
+RR1,Record to report,Post journals,Wrong or false entry,Second person reviews journals,prevent,,Signed journal list,,not tested
+RR2,Record to report,Reconcile accounts,Errors stay hidden,All balance sheet accounts reconciled monthly,detect,,Signed reconciliations,,not tested
+RR3,Record to report,Issue report,Wrong figures used for decisions,CFO reviews the report before issue,detect,,Review note,,not tested
+OC1,Order to cash,Accept customer,Customer cannot pay,Credit check and limit before first order,prevent,,Credit form,,not tested
+OC2,Order to cash,Agree price,Unapproved discount,CFO approves discounts above 15%,prevent,,Approval email,,not tested
+OC3,Order to cash,Invoice,Delivered but not invoiced,Weekly match of deliveries to invoices,detect,,Match report,,not tested
+OC4,Order to cash,Collect,Late or lost payment,Weekly overdue review,detect,,Ageing with notes,,not tested
+PP1,Purchase to pay,Add supplier,Fake supplier,"Licence, bank letter and screening before set-up",prevent,,Supplier file,,not tested
+PP2,Purchase to pay,Order,Spending without approval,Purchase order approved before ordering,prevent,,Signed order,,not tested
+PP3,Purchase to pay,Receive and match,Paying for goods not received,"Order, delivery note and bill matched",prevent,,Matched set,,not tested
+PP4,Purchase to pay,Change bank details,Payment fraud,Call back on a known number,prevent,,Call log,,not tested
+PP5,Purchase to pay,Pay,Wrong or duplicate payment,Two approvers and duplicate check,prevent,,Bank approval log,,not tested
+HR1,Hire to retire,Add or change staff,Ghost employee,HR and finance both approve changes,prevent,,Change form,,not tested
+HR2,Hire to retire,Run payroll,Wrong pay or late salary,Compare with last month before release,detect,,Payroll comparison,,not tested
+HR3,Hire to retire,Leaver,Access or final pay error,"Access closed in 24 hours, final pay reviewed",prevent,,Leaver checklist,,not tested
+IN1,Inventory,Receive stock,Quantity errors,Count on arrival,prevent,,Receiving note,,not tested
+IN2,Inventory,Hold stock,Theft or damage,Quarterly count and restricted access,detect,,Count sheets,,not tested
+IN3,Inventory,Value stock,Overstated profit,Slow-moving stock provision each quarter,detect,,Provision working,,not tested
+FA1,Fixed assets,Buy assets,Unapproved purchase,Business case and CFO approval,prevent,,Approval form,,not tested
+FA2,Fixed assets,Track assets,Missing assets in the books,Yearly physical check to the register,detect,,Signed register,,not tested
+TR1,Treasury,Bank access,Unauthorised payment,User access reviewed every quarter,detect,,Access list,,not tested
+TR2,Treasury,Reconcile bank,Missing or false entry,Monthly bank reconciliation,detect,,Signed reconciliation,,not tested
+TR3,Treasury,Borrow,Covenant breach,Covenant tested monthly on the forecast,detect,,Covenant sheet,,not tested
+TX1,Tax,File returns,Late or wrong return,Calendar and second review before filing,prevent,,Review sheet,,not tested
+TX2,Tax,Keep records,No support in a tax audit,Tax files kept for the legal period,prevent,,File index,,not tested
+IT1,Finance systems,Give access,One person can do everything,Conflicting access rights reviewed twice a year,detect,,Access review,,not tested
+IT2,Finance systems,Back up data,Records lost,Restore test every six months,detect,,Test log,,not tested

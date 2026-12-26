@@ -1,0 +1,16 @@
+id,area,document,owner,due_date,status
+A01,Planning,Trial balance and draft financial statements,Finance manager,2027-01-20,not started
+A02,Planning,"Trade licence, ownership and board minutes",CFO,2027-01-10,ready
+A03,Cash,Bank statements and bank confirmation letters,Accountant,2027-01-15,in progress
+A04,Receivables,Customer balance confirmations and ageing,Credit control,2027-01-15,not started
+A05,Receivables,Expected credit loss calculation,Finance manager,2027-01-20,not started
+A06,Inventory,Year-end stock count plan and count sheets,Warehouse lead,2026-12-28,not started
+A07,Inventory,Slow-moving stock provision,Finance manager,2027-01-20,not started
+A08,Fixed assets,Asset register tied to the ledger,Accountant,2027-01-15,in progress
+A09,Payables,Supplier statements and unpaid bills after year end,AP clerk,2027-01-20,not started
+A10,Revenue,"Contracts, rebate terms and cut-off tests",Sales head,2027-01-15,not started
+A11,Payroll,Payroll records and end-of-service calculation,HR,2027-01-15,in progress
+A12,Tax,Corporate tax and VAT workings,Accountant,2027-01-25,not started
+A13,Debt,Loan agreements and covenant calculation,CFO,2027-01-15,ready
+A14,Related parties,List of related parties and balances,CFO,2027-01-15,not started
+A15,Going concern,12-month cash forecast and bank renewal evidence,CFO,2027-01-25,not started

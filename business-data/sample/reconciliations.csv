@@ -1,0 +1,10 @@
+account,ledger_balance,support_balance,support_source,prepared_on,reviewed_by
+Cash,54548.0,54548.0,Bank statements,2026-12-02,F. Manager
+Receivables,1074469.0,1074469.0,Customer ledger,2026-12-03,F. Manager
+Inventory,589627.0,583209.0,Stock count,2026-12-04,
+Prepaid,19000.0,19000.0,Schedule,2026-12-04,F. Manager
+Fixed assets,733000.0,718500.0,Asset register,2026-09-30,
+Payables,505462.0,498122.0,Supplier statements,2026-12-03,F. Manager
+Accruals,38140.0,,,,
+Tax payable,5973.0,5973.0,Tax working,2026-12-05,F. Manager
+Debt,856000.0,856000.0,Bank letters,2026-12-02,F. Manager

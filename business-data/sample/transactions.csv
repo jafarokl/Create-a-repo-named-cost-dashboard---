@@ -1,0 +1,51 @@
+date,description,category,amount,type,reference,entered_by,approved_by,counterparty
+2026-11-02,Freight Partner bill 5204,Operating,-6864.38,expense,BILL-5204,A. Clerk,F. Manager,Freight Partner
+2026-11-02,Service Contractors bill 5232,Operating,-6366.98,expense,BILL-5232,A. Clerk,F. Manager,Service Contractors
+2026-11-03,Kit Components Ltd bill 5203,Operating,-2240.72,expense,BILL-5203,A. Clerk,F. Manager,Kit Components Ltd
+2026-11-03,Kit Components Ltd bill 5224,Operating,-7567.53,expense,BILL-5224,A. Clerk,F. Manager,Kit Components Ltd
+2026-11-04,Freight Partner bill 5223,Operating,-4941.85,expense,BILL-5223,A. Clerk,F. Manager,Freight Partner
+2026-11-04,Travel Desk bill 5229,Operating,-7593.08,expense,BILL-5229,A. Clerk,F. Manager,Travel Desk
+2026-11-04,Service Contractors bill 5237,Operating,-7940.00,expense,BILL-5237,A. Clerk,F. Manager,Service Contractors
+2026-11-05,Travel Desk bill 5206,Operating,-5106.96,expense,BILL-5206,A. Clerk,F. Manager,Travel Desk
+2026-11-05,Freight Partner bill 5215,Operating,-1676.28,expense,BILL-5215,A. Clerk,F. Manager,Freight Partner
+2026-11-05,Kit Components Ltd bill 5220,Operating,-2304.76,expense,BILL-5220,A. Clerk,F. Manager,Kit Components Ltd
+2026-11-06,Marketing Agency bill 5202,Operating,-7005.76,expense,BILL-5202,A. Clerk,F. Manager,Marketing Agency
+2026-11-06,Freight Partner bill 5216,Operating,-7235.29,expense,BILL-5216,A. Clerk,F. Manager,Freight Partner
+2026-11-06,Travel Desk bill 5225,Operating,-2198.18,expense,BILL-5225,A. Clerk,F. Manager,Travel Desk
+2026-11-06,Office Supplies Co bill 5241,Operating,-8829.59,expense,BILL-5241,A. Clerk,F. Manager,Office Supplies Co
+2026-11-09,Service Contractors bill 5213,Operating,-3382.90,expense,BILL-5213,A. Clerk,F. Manager,Service Contractors
+2026-11-09,PackRight bill 5240,Operating,-8061.34,expense,BILL-5240,A. Clerk,F. Manager,PackRight
+2026-11-10,Service Contractors bill 5214,Operating,-2466.19,expense,BILL-5214,A. Clerk,F. Manager,Service Contractors
+2026-11-10,Refill Supply Co bill 5219,Operating,-4198.07,expense,BILL-5219,A. Clerk,F. Manager,Refill Supply Co
+2026-11-10,PackRight bill 5226,Operating,-2037.97,expense,BILL-5226,A. Clerk,F. Manager,PackRight
+2026-11-10,Kit Components Ltd bill 5233,Operating,-2120.30,expense,BILL-5233,A. Clerk,F. Manager,Kit Components Ltd
+2026-11-10,Office Supplies Co bill 5235,Operating,-6093.70,expense,BILL-5235,A. Clerk,F. Manager,Office Supplies Co
+2026-11-10,Office Supplies Co bill 5243,Operating,-7198.31,expense,BILL-5243,A. Clerk,F. Manager,Office Supplies Co
+2026-11-11,Refill Supply Co bill 5212,Operating,-9001.04,expense,BILL-5212,A. Clerk,F. Manager,Refill Supply Co
+2026-11-12,Service Contractors bill 5239,Operating,-3041.86,expense,BILL-5239,A. Clerk,F. Manager,Service Contractors
+2026-11-12,PackRight bill 5301,Operating,-7340.50,expense,BILL-5301,A. Clerk,F. Manager,PackRight
+2026-11-13,Refill Supply Co bill 5227,Operating,-9114.25,expense,BILL-5227,A. Clerk,F. Manager,Refill Supply Co
+2026-11-14,Consulting,Operating,-4950.00,expense,NA-01,F. Manager,F. Manager,Nova Advisory
+2026-11-17,Service Contractors bill 5205,Operating,-2713.10,expense,BILL-5205,A. Clerk,F. Manager,Service Contractors
+2026-11-17,Service Contractors bill 5221,Operating,-1502.55,expense,BILL-5221,A. Clerk,F. Manager,Service Contractors
+2026-11-17,Travel Desk bill 5234,Operating,-7354.96,expense,BILL-5234,A. Clerk,F. Manager,Travel Desk
+2026-11-17,Consulting,Operating,-4900.00,expense,NA-02,F. Manager,F. Manager,Nova Advisory
+2026-11-18,Kit Components Ltd bill 5209,Operating,-6357.60,expense,BILL-5209,A. Clerk,F. Manager,Kit Components Ltd
+2026-11-18,Marketing Agency bill 5217,Operating,-1330.01,expense,BILL-5217,A. Clerk,F. Manager,Marketing Agency
+2026-11-18,Service Contractors bill 5230,Operating,-4800.08,expense,BILL-5230,A. Clerk,F. Manager,Service Contractors
+2026-11-18,Consulting,Operating,-4975.00,expense,NA-03,F. Manager,F. Manager,Nova Advisory
+2026-11-19,Freight Partner bill 5201,Operating,-6215.85,expense,BILL-5201,A. Clerk,F. Manager,Freight Partner
+2026-11-19,Service Contractors bill 5231,Operating,-2390.60,expense,BILL-5231,A. Clerk,F. Manager,Service Contractors
+2026-11-19,Service Contractors bill 5242,Operating,-7597.85,expense,BILL-5242,A. Clerk,F. Manager,Service Contractors
+2026-11-19,PackRight bill 5301,Operating,-7340.50,expense,BILL-5301,A. Clerk,F. Manager,PackRight
+2026-11-20,Equipment deposit,Operating,-20000.00,expense,TD-77,A. Clerk,,Travel Desk
+2026-11-24,Travel Desk bill 5200,Operating,-3395.47,expense,BILL-5200,A. Clerk,F. Manager,Travel Desk
+2026-11-24,PackRight bill 5207,Operating,-6268.67,expense,BILL-5207,A. Clerk,F. Manager,PackRight
+2026-11-24,Freight Partner bill 5208,Operating,-8662.50,expense,BILL-5208,A. Clerk,F. Manager,Freight Partner
+2026-11-24,Freight Partner bill 5211,Operating,-2447.69,expense,BILL-5211,A. Clerk,F. Manager,Freight Partner
+2026-11-24,Service Contractors bill 5222,Operating,-9786.74,expense,BILL-5222,A. Clerk,F. Manager,Service Contractors
+2026-11-24,PackRight bill 5236,Operating,-7852.23,expense,BILL-5236,A. Clerk,F. Manager,PackRight
+2026-11-25,Refill Supply Co bill 5210,Operating,-2336.02,expense,BILL-5210,A. Clerk,F. Manager,Refill Supply Co
+2026-11-25,Office Supplies Co bill 5218,Operating,-7829.60,expense,BILL-5218,A. Clerk,F. Manager,Office Supplies Co
+2026-11-26,PackRight bill 5228,Operating,-1001.04,expense,BILL-5228,A. Clerk,F. Manager,PackRight
+2026-11-26,Office Supplies Co bill 5238,Operating,-6044.30,expense,BILL-5238,A. Clerk,F. Manager,Office Supplies Co
